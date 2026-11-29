@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T21:46:47+00:00",
+ "at": "2026-11-29T22:27:32+00:00",
  "domain": [
   ".state/engage/olgarozet/slots.json",
   "config/code_dirs.txt",
@@ -312,6 +312,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "a0ede23b7513eea372abcb1ae4e42e6c920b5842",
- "src_oid": "827f334ffe0472f8"
+ "rev": "bbcb12eb8b2c5ffea4c839ef45cb6d700d4d37df",
+ "src_oid": "932c21a93053058b"
 }
