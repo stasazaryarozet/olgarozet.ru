@@ -9,7 +9,7 @@
 <meta content="Оплата картой, через СБП или T-Pay. Доступ в личном кабинете и ссылка на эл. почту." name="description"/>
 <link href="https://olgarozet.ru/styles-past-opens-future/buy/" rel="canonical"/>
 <link href="https://olgarozet.ru/feed.xml" rel="alternate" title="Ольга Розет" type="application/rss+xml"/>
-<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Ольга Розет — Journal" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Ольга Розет — Журнал" type="application/rss+xml"/>
 <link href="https://olgarozet.ru/action/feed.xml" rel="alternate" title="Ольга Розет — Действие" type="application/rss+xml"/>
 <link href="https://olgarozet.ru/travels/feed.xml" rel="alternate" title="Ольга Розет — Дизайн-Путешествия" type="application/rss+xml"/>
 <link href="https://olgarozet.ru/walks/feed.xml" rel="alternate" title="Ольга Розет — Прогулки" type="application/rss+xml"/>
@@ -34,7 +34,7 @@
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-700-normal.woff2" rel="preload" type="font/woff2"/>
 <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
-<meta content="#111111" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="#000000" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <script>
 (function(){
   var MODE_ATTR="data-theme", MODE_VALUES=["day", "night"], STORAGE_KEY="theme.v1";
@@ -65,9 +65,8 @@
   setInterval(window.__applyTheme, 300000);
 })();
 </script>
-<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=d660f6d8c2"); @import url("/styles.css?v=74ea6f9103"); @import url("/narrative-showcase.css") layer(owner); @import url("/styles-past-opens-future/styles.css") layer(owner); @import url("/checkout.css") layer(owner);</style>
+<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=f5b779ffa4"); @import url("/styles.css?v=fb8573d830"); @import url("/narrative-showcase.css?v=5b6f153637") layer(owner); @import url("/styles-past-opens-future/styles.css?v=da39a3ee5e") layer(owner); @import url("/checkout.css?v=85bba4a823") layer(owner);</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Стили и тренды: прошлое открывает будущее", "description": "Оплата картой, через СБП или T-Pay. Доступ в личном кабинете и ссылка на эл. почту.", "image": "https://olgarozet.ru/styles-past-opens-future/card.jpg", "url": "https://olgarozet.ru/styles-past-opens-future/", "offers": {"@type": "Offer", "priceCurrency": "RUB", "availability": "https://schema.org/InStock", "price": "2500.00", "url": "https://olgarozet.ru/styles-past-opens-future/buy/", "seller": {"@type": "Person", "name": "Розет Ольга Григорьевна"}}}</script>
-<link as="image" fetchpriority="high" href="/olga_footer.webp" rel="preload"/>
 <meta content="styles-past-opens-future/buy" name="page-slug"/>
 <style>
   [data-bf-mode="text"] [data-bf-probe], [data-bf-mode="text"][data-bf-probe], .bf, .bf * { overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important; }
@@ -98,16 +97,48 @@
   const autoTitled = new WeakSet();
   let measureCtx = null;
   let sharedRange = null;
+  let activeVisCache = null;
+  let activeDisplayCache = null;
+  function displayOf(el) {
+    if (activeDisplayCache) {
+      const hit = activeDisplayCache.get(el);
+      if (hit !== undefined) return hit;
+    }
+    const d = getComputedStyle(el).display;
+    if (activeDisplayCache) activeDisplayCache.set(el, d);
+    return d;
+  }
   function isVis(el) {
-    if (!el || !el.isConnected || el.offsetParent === null) return false;
-    if (el.closest('[hidden], [aria-hidden="true"]')) return false;
-    for (let cur = el.parentElement; cur; cur = cur.parentElement) {
-      if (cur.tagName === 'DETAILS' && !cur.open) {
-        const sum = cur.firstElementChild;
-        if (!sum || sum.tagName !== 'SUMMARY' || !sum.contains(el)) return false;
+    if (!el || !el.isConnected) return false;
+    if (activeVisCache) {
+      const hit = activeVisCache.get(el);
+      if (hit !== undefined) return hit;
+    }
+    for (let cur = el; cur && cur.tagName !== 'BODY' && cur.tagName !== 'HTML'; cur = cur.parentElement) {
+      if (activeVisCache) {
+        const cHit = activeVisCache.get(cur);
+        if (cHit === false) { activeVisCache.set(el, false); return false; }
+      }
+      if (cur.hidden || cur.getAttribute('aria-hidden') === 'true') {
+        if (activeVisCache) { activeVisCache.set(cur, false); activeVisCache.set(el, false); }
+        return false;
+      }
+      const p = cur.parentElement;
+      if (p && p.tagName === 'DETAILS' && !p.open) {
+        const sum = p.firstElementChild;
+        if (!sum || sum.tagName !== 'SUMMARY' || !sum.contains(cur)) {
+          if (activeVisCache) { activeVisCache.set(cur, false); activeVisCache.set(el, false); }
+          return false;
+        }
       }
     }
-    return true;
+    const ok = el.tagName === 'HTML' || el.tagName === 'BODY' || (
+      typeof el.checkVisibility === 'function'
+        ? el.checkVisibility({contentVisibilityAuto: true})
+        : el.offsetParent !== null
+    );
+    if (activeVisCache) activeVisCache.set(el, ok);
+    return ok;
   }
   function chPxOf(el) {
     const cs = getComputedStyle(el);
@@ -131,7 +162,7 @@
     return w;
   }
   function rawLineRects(el) {
-    if (getComputedStyle(el).display === 'inline') {
+    if (displayOf(el) === 'inline') {
       return Array.from(el.getClientRects()).filter(r => r.width > 0 && r.height > 0);
     }
     if (!sharedRange) sharedRange = document.createRange();
@@ -163,7 +194,7 @@
   }
   function boxHostOf(t, boundary) {
     let h = t.parentElement && t.parentElement.parentElement;
-    while (h && h !== boundary && getComputedStyle(h).display === 'inline') {
+    while (h && h !== boundary && displayOf(h) === 'inline') {
       h = h.parentElement;
     }
     return h;
@@ -285,22 +316,6 @@
     return Array.from(s.querySelectorAll('[' + S.rank_attr + ']'))
       .filter(g => g.closest('[' + S.scope_attr + ']') === s && Number.isFinite(parseFloat(g.getAttribute(S.rank_attr))));
   }
-  function fitByGroups(s) {
-    // Pure order: ascending declared rank; each step is written THEN re-measured (the measurement
-    // is of the substituted layout, so this phase is sequential by its subject). First fit stops.
-    const groups = groupsOf(s);
-    const ranks = Array.from(new Set(groups.map(g => parseFloat(g.getAttribute(S.rank_attr))))).sort((a, b) => a - b);
-    const done = [];
-    for (const r of ranks) {
-      groups.filter(g => parseFloat(g.getAttribute(S.rank_attr)) === r).forEach(g => { g.setAttribute(S.mode_attr, S.ico); done.push(g); });
-      if (!needsIco(s)) {
-        done.forEach(ensureTips);
-        return true;
-      }
-    }
-    done.forEach(g => g.removeAttribute(S.mode_attr));
-    return false;
-  }
   function collectScopes(root) {
     const roots = Array.isArray(root) ? root : [root || document];
     const seen = new Set();
@@ -316,43 +331,124 @@
     }
     return Array.from(seen);
   }
-  function evaluateBiform(root) {
-    const scopes = collectScopes(root);
-    if (!scopes.length) return;
-    scopes.forEach(s => {
-      s.setAttribute(S.mode_attr, S.txt);
-      groupsOf(s).forEach(g => { g.removeAttribute(S.mode_attr); clearAutoTips(g); });
-    });
-    const decisions = scopes.map(s => {
-      const isFlow = s.getAttribute(S.scope_attr) !== S.row;
-      const core = isFlow ? flowNeedsIcoCore(s) : rowNeedsIco(s);
-      const sq = isFlow && !core ? controlSqueezed(s) : false;
-      return {s, ico: core || sq, onlySqueezed: sq, wBefore: sq ? squeezedControlWidthSum(s) : 0};
-    });
-    decisions.forEach(({s, ico, onlySqueezed, wBefore}) => {
-      if (ico && !fitByGroups(s)) {
-        s.setAttribute(S.mode_attr, S.ico);
-        if (onlySqueezed && controlSqueezed(s) && squeezedControlWidthSum(s) <= wBefore + P.tolerance_px) {
-          s.removeAttribute(S.mode_attr);
-          clearAutoTips(s);
-        } else {
-          ensureTips(s);
-        }
-      } else if (!ico) {
-        s.removeAttribute(S.mode_attr);
-        clearAutoTips(s);
-      }
-    });
-  }
-  window["fitBiform"] = evaluateBiform;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => evaluateBiform(document));
-  else evaluateBiform(document);
-  let raf = 0;
-  window.addEventListener('resize', () => {
-    if (!raf) raf = requestAnimationFrame(() => { raf = 0; evaluateBiform(document); });
-  }, {passive: true});
+  let didInitial = false;
   const toggleRoots = new Set();
   let toggleRaf = 0;
+  function evaluateBiform(root) {
+    didInitial = true;
+    const isWholeDoc = !root || root === document || (Array.isArray(root) && root.includes(document));
+    if (isWholeDoc && toggleRaf) {
+      cancelAnimationFrame(toggleRaf);
+      toggleRaf = 0;
+      toggleRoots.clear();
+    }
+    activeVisCache = new WeakMap();
+    activeDisplayCache = new WeakMap();
+    try {
+      const scopes = collectScopes(root);
+      if (!scopes.length) return;
+      const scopeGroups = new Map();
+      // Phase 1 (Write): reset only scopes/groups that need it (skip attribute writes on already-text non-probe scopes)
+      scopes.forEach(s => {
+        const gs = groupsOf(s);
+        scopeGroups.set(s, gs);
+        const hasProbe = s.hasAttribute(S.probe_attr) || Boolean(s.querySelector('[' + S.probe_attr + ']'));
+        if (hasProbe) {
+          if (s.getAttribute(S.mode_attr) !== S.txt) s.setAttribute(S.mode_attr, S.txt);
+        } else if (s.hasAttribute(S.mode_attr)) {
+          s.removeAttribute(S.mode_attr);
+        }
+        gs.forEach(g => {
+          if (g.hasAttribute(S.mode_attr)) g.removeAttribute(S.mode_attr);
+          clearAutoTips(g);
+        });
+      });
+      // Phase 2 (Read — 1 reflow): evaluate overflow/squeezing across all scopes
+      const decisions = scopes.map(s => {
+        const isFlow = s.getAttribute(S.scope_attr) !== S.row;
+        const core = isFlow ? flowNeedsIcoCore(s) : rowNeedsIco(s);
+        const sq = isFlow && !core ? controlSqueezed(s) : false;
+        return {s, ico: core || sq, onlySqueezed: sq, wBefore: sq ? squeezedControlWidthSum(s) : 0};
+      });
+      // Clear scopes that fit as text
+      const pending = [];
+      decisions.forEach(d => {
+        if (!d.ico) {
+          if (d.s.hasAttribute(S.mode_attr)) d.s.removeAttribute(S.mode_attr);
+          clearAutoTips(d.s);
+        } else {
+          pending.push(d);
+        }
+      });
+      if (!pending.length) return;
+      // Phase 3 (Batched rank stepping across ALL pending scopes: R reflows instead of N*R)
+      const rankState = pending.map(d => {
+        const gs = scopeGroups.get(d.s) || [];
+        const byRank = new Map();
+        gs.forEach(g => {
+          const r = parseFloat(g.getAttribute(S.rank_attr));
+          if (!byRank.has(r)) byRank.set(r, []);
+          byRank.get(r).push(g);
+        });
+        return {...d, byRank, done: [], resolved: false};
+      });
+      const allRanks = Array.from(new Set(rankState.flatMap(st => Array.from(st.byRank.keys())))).sort((a, b) => a - b);
+      for (const r of allRanks) {
+        const touched = [];
+        rankState.forEach(st => {
+          if (st.resolved) return;
+          const gs = st.byRank.get(r);
+          if (!gs || !gs.length) return;
+          gs.forEach(g => { g.setAttribute(S.mode_attr, S.ico); st.done.push(g); });
+          touched.push(st);
+        });
+        if (!touched.length) continue;
+        // One read pass for all scopes touched at rank r
+        touched.forEach(st => {
+          if (!needsIco(st.s)) {
+            st.resolved = true;
+            st.done.forEach(ensureTips);
+          }
+        });
+      }
+      // Fallback: unresolved scopes switch whole scope to ico in one batch
+      const wholeSqueezed = [];
+      rankState.forEach(st => {
+        if (st.resolved) return;
+        st.done.forEach(g => g.removeAttribute(S.mode_attr));
+        st.s.setAttribute(S.mode_attr, S.ico);
+        if (st.onlySqueezed) wholeSqueezed.push(st);
+        else ensureTips(st.s);
+      });
+      // One final read pass only if any scope was triggered solely by squeezed controls
+      if (wholeSqueezed.length) {
+        const revert = wholeSqueezed.filter(st => controlSqueezed(st.s) && squeezedControlWidthSum(st.s) <= st.wBefore + P.tolerance_px);
+        const keep = wholeSqueezed.filter(st => !revert.includes(st));
+        revert.forEach(st => { st.s.removeAttribute(S.mode_attr); clearAutoTips(st.s); });
+        keep.forEach(st => ensureTips(st.s));
+      }
+    } finally {
+      activeVisCache = null;
+      activeDisplayCache = null;
+    }
+  }
+  window["fitBiform"] = evaluateBiform;
+  const runInitial = () => requestAnimationFrame(() => { if (!didInitial) evaluateBiform(document); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runInitial);
+  else runInitial();
+  document.addEventListener('contentvisibilityautostatechange', e => {
+    if (e.skipped) return;
+    const t = e.target;
+    if (t && t.nodeType === 1) requestAnimationFrame(() => evaluateBiform(t));
+  }, true);
+  let raf = 0;
+  let lastInnerW = window.innerWidth;
+  window.addEventListener('resize', () => {
+    const curW = window.innerWidth;
+    if (Math.abs(curW - lastInnerW) < 1) return;
+    lastInnerW = curW;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; evaluateBiform(document); });
+  }, {passive: true});
   document.addEventListener('toggle', e => {
     const t = e.target;
     if (!t || !t.closest) return;
@@ -374,7 +470,8 @@
     if (host) evaluateBiform(host.parentElement || document);
   }, true);
 })();
-</script>
+</script><style>[data-atom-glyphs="9"]{--atom-glyphs:9}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -383,7 +480,7 @@
 <main id="main" role="main">
 <article id="doc">
 <header>
-<h1 data-case="upper" data-field="title" data-role="title"><span class="checkout-title-full">Стили и тренды: прошлое открывает будущее</span><span aria-hidden="true" class="checkout-title-act">Оплата</span></h1>
+<h2 data-case="upper" data-field="title" data-role="title"><span class="checkout-title-full" data-atom-glyphs="9">Стили и тренды: прошлое открывает будущее</span><span aria-hidden="true" class="checkout-title-act">Оплата</span></h2>
 <p class="checkout-composition" data-field="subtitle" data-role="note"><span>9 глав</span><span>19 понятий</span><span>7 стилей по осям</span><span>4 шага упражнения</span><span>13 проверок</span></p>
 </header>
 <section aria-label="Оплата" class="checkout checkout--server">
@@ -398,20 +495,20 @@
 <input aria-describedby="checkout-why checkout-error" autocapitalize="off" autocomplete="email" autocorrect="off" class="checkout-input" enterkeyhint="go" id="checkout-email" inputmode="email" placeholder="ваша@электронная.почта" required="" spellcheck="false" type="email"/>
 <p aria-live="polite" class="checkout-typo" hidden="" id="checkout-typo" role="status"><span id="checkout-typo-text"></span> <button class="checkout-typo-btn" id="checkout-typo-btn" type="button"></button></p>
 <p class="checkout-hint checkout-why" id="checkout-why">На этот адрес придет ссылка доступа и чек об оплате.</p>
-<details class="checkout-promo checkout-promo-fold" hidden="" id="checkout-promo"><summary>Есть код для скидки?</summary><p class="checkout-hint checkout-claim" id="checkout-claim-0">Скидка 500 ₽ — участникам прошлых Дизайн-Путешествий, бывшим и текущим ученикам, сотрудникам и партнерам Ольги. Если кода для скидки нет, напишите на <a href="mailto:access@olgarozet.ru">access@olgarozet.ru</a> (напомните, где пересеклись) — пришлем.</p><label class="visually-hidden" for="checkout-promo-in">Код для скидки</label><input aria-describedby="checkout-claim-0 checkout-promo-msg" autocapitalize="characters" autocomplete="off" autocorrect="off" class="checkout-input" enterkeyhint="go" id="checkout-promo-in" placeholder="Код для скидки" spellcheck="false" type="text"/><p aria-live="polite" class="checkout-hint" hidden="" id="checkout-promo-msg" role="status"></p></details>
+<details class="checkout-promo checkout-promo-fold" hidden="" id="checkout-promo"><summary>Есть код для скидки?</summary><p class="checkout-hint checkout-claim" id="checkout-claim-0">Скидка 500 ₽ — участникам прошлых Дизайн-Путешествий, бывшим и текущим ученикам, сотрудникам и партнерам Ольги. Если кода для скидки нет, напишите на <a href="mailto:access@olgarozet.ru">access@olgarozet.ru</a> <span data-syn="paren">(напомните, где пересеклись) —</span> пришлем.</p><label class="visually-hidden" for="checkout-promo-in">Код для скидки</label><input aria-describedby="checkout-claim-0 checkout-promo-msg" autocapitalize="characters" autocomplete="off" autocorrect="off" class="checkout-input" enterkeyhint="go" id="checkout-promo-in" placeholder="Код для скидки" spellcheck="false" type="text"/><p aria-live="polite" class="checkout-hint" hidden="" id="checkout-promo-msg" role="status"></p></details>
 <p class="checkout-error" hidden="" id="checkout-error" role="alert"></p>
 <button class="checkout-submit" id="checkout-submit" type="submit">Перейти к оплате — 2 500 ₽</button>
 <details class="checkout-more checkout-intl" id="checkout-intl"><summary>Нет возможности оплатить российской картой?</summary><p class="checkout-hint">Если нет возможности оплатить российской картой, напишите на <a href="mailto:access@olgarozet.ru">access@olgarozet.ru</a> — подскажем, как оплатить и получить доступ.</p></details><details class="checkout-more checkout-b2b" id="checkout-b2b"><summary>Оплата от юридического лица или дизайн-студии</summary><p class="checkout-hint">Для оплаты по счету от организации или студии напишите на <a href="mailto:access@olgarozet.ru">access@olgarozet.ru</a> с темой «Стили и тренды: прошлое открывает будущее» и реквизитами — выставим счет и сформируем чек самозанятого (422-<abbr>ФЗ</abbr>).</p></details><details class="checkout-more checkout-fit" id="checkout-fit"><summary>Кому полезно — и кому не нужно</summary><p class="checkout-hint">Перед проектом или ремонтом своего дома —<br/>чтобы опираться на смысл пространства,<br/>а не собирать случайные картинки из лент.</p><p class="checkout-hint">В работе с заказчиком, который просит «современную классику» или «тихую роскошь» —<br/>чтобы перевести запрос в ясный бриф,<br/>цвет, свет и форму.</p><p class="checkout-hint">Тем, кто хочет различать,<br/>почему одни исторические вещи держат комнату,<br/>а другие превращают ее в музей.</p><p class="checkout-hint">Запись, расшифровка, семь осей и проверки<br/>собраны на одной странице —<br/>ее можно распечатать на цветном принтере<br/>как рабочий конспект с заметками.</p><p class="checkout-hint">Не подойдет за готовыми схемами расстановки мебели<br/>или справочником планировок и дат.</p></details>
 <div class="checkout-consent"><p class="offer-consent">Нажимая «Перейти к оплате», принимаете <a href="/legal/">оферту</a> и <a href="/privacy/">политику обработки персональных данных</a></p></div>
 </form>
-<details class="checkout-more checkout-aid" id="checkout-aid"><summary>Запросить бесплатный доступ или другую сумму</summary><p class="checkout-hint">Если полная стоимость сейчас не по силам — укажите удобную сумму (включая 0 ₽). Рассмотрим в течение недели; если за 7 дней не ответим — одобрим предложенные условия автоматически.</p><form class="checkout-aid-form" id="checkout-aid-form" novalidate=""><label class="checkout-label" for="checkout-aid-email">Ваша эл. почта</label><input autocomplete="email" class="checkout-input" id="checkout-aid-email" inputmode="email" placeholder="ваша@электронная.почта" required="" type="email"/><label class="checkout-label" for="checkout-aid-amount">Сумма, которую можете внести (₽, можно 0)</label><input class="checkout-input" id="checkout-aid-amount" inputmode="numeric" min="0" required="" step="1" type="number" value="0"/><label class="checkout-label" for="checkout-aid-note">Коротко о ситуации (необязательно)</label><input class="checkout-input" id="checkout-aid-note" maxlength="500" type="text"/><button class="checkout-act" id="checkout-aid-submit" type="submit">Отправить обращение</button><p aria-live="polite" class="checkout-hint" hidden="" id="checkout-aid-msg" role="status"></p></form></details>
+<details class="checkout-more checkout-aid" id="checkout-aid"><summary>Запросить бесплатный доступ или другую сумму</summary><p class="checkout-hint">Если полная стоимость сейчас не по силам — укажите удобную сумму <span data-syn="paren">(включая 0 ₽).</span> Рассмотрим в течение недели; если за 7 дней не ответим — одобрим предложенные условия автоматически.</p><form class="checkout-aid-form" id="checkout-aid-form" novalidate=""><label class="checkout-label" for="checkout-aid-email">Ваша эл. почта</label><input autocomplete="email" class="checkout-input" id="checkout-aid-email" inputmode="email" placeholder="ваша@электронная.почта" required="" type="email"/><label class="checkout-label" for="checkout-aid-amount">Сумма, которую можете внести <span data-syn="paren">(₽, можно 0)</span></label><input class="checkout-input" id="checkout-aid-amount" inputmode="numeric" min="0" required="" step="1" type="number" value="0"/><label class="checkout-label" for="checkout-aid-note">Коротко о ситуации <span data-syn="paren">(необязательно)</span></label><input class="checkout-input" id="checkout-aid-note" maxlength="500" type="text"/><button class="checkout-act" id="checkout-aid-submit" type="submit">Отправить обращение</button><p aria-live="polite" class="checkout-hint" hidden="" id="checkout-aid-msg" role="status"></p></form></details>
 </div>
 <noscript><p class="checkout-error">Для перехода к оплате нужен JavaScript — включите его и обновите страницу.</p></noscript>
-<div class="value-fit" data-bf-scope="flow"><table class="value checkout-value"><thead><tr><th scope="col"><span class="visually-hidden">Что внутри</span></th><th data-bf-rank="1" scope="col"><span class="bf" data-bf-w="7"><span class="bf-t">открыто</span><span aria-hidden="true" class="bf-i">🔓</span></span></th><th data-bf-rank="1" scope="col"><span class="bf" data-bf-w="9"><span class="bf-t">полностью</span><span aria-hidden="true" class="bf-i">🔑</span></span></th></tr></thead><tbody><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="5"><span class="bf-t">главы</span><span aria-hidden="true" class="bf-i">📚</span></span></th><td>3</td><td>9</td></tr><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="7"><span class="bf-t">понятия</span><span aria-hidden="true" class="bf-i">🔤</span></span></th><td>5</td><td>19</td></tr><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="5"><span class="bf-t">стили по осям</span><span aria-hidden="true" class="bf-i">🎨</span></span></th><td>1</td><td>7</td></tr><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="10"><span class="bf-t">шаги упражнения</span><span aria-hidden="true" class="bf-i">✍️</span></span></th><td>1</td><td>4</td></tr><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="8"><span class="bf-t">проверки</span><span aria-hidden="true" class="bf-i">✅</span></span></th><td>3</td><td>13</td></tr><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="6"><span class="bf-t">минуты записи</span><span aria-hidden="true" class="bf-i">⏳</span></span></th><td>5</td><td>80</td></tr></tbody></table></div>
-<div aria-labelledby="checkout-terms-h" class="checkout-terms" id="checkout-terms" role="group"><h2 class="checkout-label" data-case="plain" id="checkout-terms-h">Условия</h2><ul><li data-term="term">Доступ — не менее 12 месяцев с даты оплаты.</li><li data-term="access">Смотреть можно с телефона, планшета и компьютера — без логина и пароля, по личной ссылке.</li><li data-term="gift">Покупаете для другого человека? Укажите его эл. почту при оплате — ссылка доступа придет ему, а квитанция останется у вас.</li><li data-term="receipt">Чек <abbr>НПД</abbr> придет письмом — вместе с доступом или следом, отдельно.</li><li data-term="seller">Продавец — Розет Ольга Григорьевна.</li></ul><details class="checkout-more" data-term="refund"><summary>Возврат</summary><p>Полный возврат в любой срок
+<div class="value-fit" data-bf-scope="flow"><table class="value checkout-value"><thead><tr><th scope="col"><span class="visually-hidden">Что внутри</span></th><th data-bf-rank="1" scope="col"><span class="bf" data-bf-w="7"><span class="bf-t">открыто</span><span aria-hidden="true" class="bf-i">🔓</span></span></th><th data-bf-rank="1" scope="col"><span class="bf" data-bf-w="9"><span class="bf-t">полностью</span><span aria-hidden="true" class="bf-i">🔑</span></span></th></tr></thead><tbody><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="5"><span class="bf-t">главы</span><span aria-hidden="true" class="bf-i">📚</span></span></th><td>3</td><td>9</td></tr><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="7"><span class="bf-t">понятия</span><span aria-hidden="true" class="bf-i">🔤</span></span></th><td>5</td><td>19</td></tr><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="5"><span class="bf-t">стили по осям</span><span aria-hidden="true" class="bf-i">🎨</span></span></th><td>1</td><td>7</td></tr><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="10"><span class="bf-t">шаги упражнения</span><span aria-hidden="true" class="bf-i">✍️</span></span></th><td>1</td><td>4</td></tr><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="8"><span class="bf-t">проверки</span><span aria-hidden="true" class="bf-i">✅</span></span></th><td>3</td><td>13</td></tr><tr><th data-bf-rank="2" scope="row"><span class="bf" data-bf-w="6"><span class="bf-t">минуты записи</span><span aria-hidden="true" class="bf-i">⏳</span></span></th><td>5</td><td>81</td></tr></tbody></table></div>
+<div aria-labelledby="checkout-terms-h" class="checkout-terms" id="checkout-terms" role="group"><h3 class="checkout-label" data-case="plain" id="checkout-terms-h">Условия</h3><ul><li data-term="term">Доступ — не менее 12 месяцев с даты оплаты.</li><li data-term="access">Смотреть можно с телефона, планшета и компьютера — без логина и пароля, по личной ссылке.</li><li data-term="gift">Покупаете для другого человека? Укажите его эл. почту при оплате — ссылка доступа придет ему, а квитанция останется у вас.</li><li data-term="receipt">Чек <abbr>НПД</abbr> придет письмом — вместе с доступом или следом, отдельно.</li><li data-term="seller">Продавец — Розет Ольга Григорьевна.</li></ul><details class="checkout-more" data-term="refund"><summary>Возврат</summary><p>Полный возврат в любой срок
 и без объяснения причин.</p><p>Напишите на <a href="mailto:access@olgarozet.ru">access@olgarozet.ru</a> —
 укажите номер заказа или эл. почту покупки.</p></details><p class="offer-terms"><a href="/legal/">Когда открывается доступ, на какой срок и как вернуть деньги</a></p></div>
-<div aria-labelledby="checkout-next-h" class="checkout-next" role="group"><h2 class="checkout-label" data-case="plain" id="checkout-next-h">Что дальше</h2><ol><li>Нажмите «Перейти к оплате» — откроется защищенная платежная форма банка (карта, <abbr>СБП</abbr> или T-Pay).</li><li>После подтверждения оплаты доступ откроется здесь, а ссылка и чек придут на эл. почту.</li><li>Ссылка ведет в личный кабинет <a href="https://getbusy.olgarozet.ru/">getbusy.olgarozet.ru</a>.</li></ol></div>
+<div aria-labelledby="checkout-next-h" class="checkout-next" role="group"><h3 class="checkout-label" data-case="plain" id="checkout-next-h">Что дальше</h3><ol><li>Нажмите «Перейти к оплате» — откроется защищенная платежная форма банка <span data-syn="paren">(карта, <abbr>СБП</abbr> или T-Pay).</span></li><li>После подтверждения оплаты доступ откроется здесь, а ссылка и чек придут на эл. почту.</li><li>Ссылка ведет в личный кабинет <a href="https://getbusy.olgarozet.ru/">getbusy.olgarozet.ru</a>.</li></ol></div>
 <form class="checkout-recover" id="pay-status-recover" novalidate=""><label class="checkout-label" for="pay-status-ref">Уже оплатили? Введите номер заказа</label><input aria-describedby="pay-status-recover-hint pay-status-recover-say" autocapitalize="characters" autocomplete="off" class="checkout-input" id="pay-status-ref" spellcheck="false" type="text"/><p class="checkout-hint" id="pay-status-recover-hint">После подтверждения оплаты ссылка откроется здесь.</p><button class="cta" type="submit">Проверить</button><p aria-live="polite" class="checkout-hint" id="pay-status-recover-say"></p></form><p class="checkout-hint" id="pay-status-recover-email">Забыли номер заказа? Запросите ссылку по эл. почте: <a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></p><ul class="checkout-help"><li>Вкладку можно закрыть после оплаты: ссылка доступа и чек придут на эл. почту.</li><li>Вернулись на страницу без автоматического открытия — введите номер заказа выше.</li></ul><p class="checkout-hint" id="pay-status-contact">Доступ не пришел? Напишите на <a href="mailto:access@olgarozet.ru">access@olgarozet.ru</a> и укажите номер заказа.</p>
 <a class="checkout-back" href="/styles-past-opens-future/">← Вернуться к описанию</a>
 </section>
@@ -821,7 +918,7 @@ document.addEventListener('click', (ev) => {
 });
 observer.observe(footer);
 </script>
-<link href="/media.css" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js"></script>
+<link href="/media.css?v=10d2c1d1f1" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js?v=63709b9e1e"></script>
 <script>
 (function(){
   function _applyWindows(){
