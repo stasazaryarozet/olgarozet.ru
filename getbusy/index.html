@@ -9,7 +9,7 @@
 <meta content="Укажите эл. почту покупки — отправим ссылку доступа в кабинет." name="description"/>
 <link href="https://olgarozet.ru/getbusy/" rel="canonical"/>
 <link href="https://olgarozet.ru/feed.xml" rel="alternate" title="Ольга Розет" type="application/rss+xml"/>
-<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Ольга Розет — Journal" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Ольга Розет — Журнал" type="application/rss+xml"/>
 <link href="https://olgarozet.ru/action/feed.xml" rel="alternate" title="Ольга Розет — Действие" type="application/rss+xml"/>
 <link href="https://olgarozet.ru/travels/feed.xml" rel="alternate" title="Ольга Розет — Дизайн-Путешествия" type="application/rss+xml"/>
 <link href="https://olgarozet.ru/walks/feed.xml" rel="alternate" title="Ольга Розет — Прогулки" type="application/rss+xml"/>
@@ -31,7 +31,7 @@
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-700-normal.woff2" rel="preload" type="font/woff2"/>
 <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
-<meta content="#111111" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="#000000" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <script>
 (function(){
   var MODE_ATTR="data-theme", MODE_VALUES=["day", "night"], STORAGE_KEY="theme.v1";
@@ -62,27 +62,33 @@
   setInterval(window.__applyTheme, 300000);
 })();
 </script>
-<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=48a5489b89"); @import url("/styles.css?v=61b0a4035e");</style>
-<link as="image" fetchpriority="high" href="/olga_footer.webp" rel="preload"/>
+<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=f5b779ffa4"); @import url("/styles.css?v=fb8573d830");</style>
+<script>
+(function(){function enhanceOptics(){[].slice.call(document.querySelectorAll('.content-wrapper > section > h2[data-verse-heading="1"]')).forEach(function(h){if(h.dataset.puncted)return;var tx=h.textContent||'';if(tx.slice(-1)===':'){h.setAttribute('aria-label',tx);h.dataset.puncted='1';var a=h.querySelector('a');var s2=document.createElement('span');s2.className='heading-punct';s2.setAttribute('aria-hidden','true');s2.textContent=':';if(a){var atx=a.textContent||'';if(atx.slice(-1)===':')a.textContent=atx.slice(0,-1);a.classList.add('heading-text');h.textContent='';h.appendChild(a);h.appendChild(s2);}else{var s1=document.createElement('span');s1.className='heading-text';s1.setAttribute('aria-hidden','true');s1.textContent=tx.slice(0,-1);h.textContent='';h.appendChild(s1);h.appendChild(s2);}}});}function rand(){return (window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(new Uint32Array(1))[0]/4294967296:Math.random();}function edgeShape(cutExpr,kind,side){var ax=kind==='diag'?(side>0?'100%':'0%'):((side>0?58+Math.round(rand()*26):16+Math.round(rand()*26))+'%');if(kind==='concave'){return {yl:'0px',ax:ax,ym:cutExpr,yr:'0px'};}return {yl:cutExpr,ax:ax,ym:'0px',yr:cutExpr};}function randomizeBands(){[].slice.call(document.querySelectorAll('[data-band-list="1"] > [data-band="even"]')).forEach(function(ev){['--band-cut-top','--band-cut-bot','--t-yl','--t-ax','--t-ym','--t-yr','--b-yl','--b-ax','--b-ym','--b-yr'].forEach(function(k){ev.style.removeProperty(k);});});var bands=[].slice.call(document.querySelectorAll('[data-band-list="1"] > [data-band="odd"]:not([hidden]), .content-wrapper > section[data-band="odd"]:not([hidden])'));if(!bands.length)return;var kinds=['convex','diag','concave'];var prevSide=rand()<0.5?1:-1;bands.forEach(function(sec,idx){var fTop=(0.75+rand()*0.40).toFixed(2),fBot=(0.75+rand()*0.40).toFixed(2);var sharpTop=(idx%2===0)^(rand()<0.35);var cTop='calc(var('+(sharpTop?'--band-cut-lg':'--band-cut-sm')+') * '+fTop+')';var cBot='calc(var('+(sharpTop?'--band-cut-sm':'--band-cut-lg')+') * '+fBot+')';var kTop=kinds[Math.floor(rand()*kinds.length)];var kBot=kinds[Math.floor(rand()*kinds.length)];if(kTop===kBot&&kTop==='concave')kBot='diag';var sTop=prevSide,sBot=-prevSide;prevSide=-prevSide;var t=edgeShape(cTop,kTop,sTop),b=edgeShape(cBot,kBot,sBot);sec.style.setProperty('--band-cut-top',cTop);sec.style.setProperty('--band-cut-bot',cBot);sec.style.setProperty('--t-yl',t.yl);sec.style.setProperty('--t-ax',t.ax);sec.style.setProperty('--t-ym',t.ym);sec.style.setProperty('--t-yr',t.yr);sec.style.setProperty('--b-yl',b.yl);sec.style.setProperty('--b-ax',b.ax);sec.style.setProperty('--b-ym',b.ym);sec.style.setProperty('--b-yr',b.yr);});}window.__delaRandomizeBands=randomizeBands;function resetAll(els){els.forEach(function(e){e.style.minWidth='';e.style.marginLeft='';e.style.marginRight='';e.style.removeProperty('--heading-w');});}function measureHeadingWidths(els){els.forEach(function(e){var sec=e.closest('section');var h=sec?sec.querySelector('[data-verse-heading="1"]'):null;if(h&&h.nextElementSibling===e){var target=h.querySelector('.heading-text')||h;var hw=target.getBoundingClientRect().width;if(hw>0)e.style.setProperty('--heading-w',hw.toFixed(2)+'px');}});}function clusterSpec(slice,tol){if(slice.length===1){var s=slice[0];if(s.full||s.w<=0)return {ok:true,vx:null,err:0};if(s.anchorVx!==null&&s.anchorVx>=s.innerLeft-1&&s.anchorVx+s.w<=s.innerRight+1)return {ok:true,vx:s.anchorVx,err:0};return {ok:true,vx:s.centerVx,err:0};}var wMin=Infinity,wMax=0,minX=Infinity,maxX=-Infinity,limL=-Infinity,limR=Infinity,anchors=[];for(var i=0;i<slice.length;i++){var it=slice[i];if(it.full||it.w<=0)return {ok:false};if(it.w<wMin)wMin=it.w;if(it.w>wMax)wMax=it.w;if(it.centerVx<minX)minX=it.centerVx;if(it.centerVx>maxX)maxX=it.centerVx;if(it.innerLeft>limL)limL=it.innerLeft;if(it.innerRight-it.w<limR)limR=it.innerRight-it.w;if(it.anchorVx!==null){anchors.push(it.anchorVx);if(it.anchorW<wMin)wMin=it.anchorW;if(it.anchorW>wMax)wMax=it.anchorW;}}if(wMax<=0||(wMax-wMin)/wMax>tol)return {ok:false};if(limL>limR+1)return {ok:false};var vx=anchors.length?(anchors.reduce(function(a,b){return a+b;},0)/anchors.length):((minX+maxX)/2);vx=Math.max(limL,Math.min(limR,vx));var maxDev=0,err=0;for(var j=0;j<slice.length;j++){var d=Math.abs(vx-slice[j].centerVx);if(d>maxDev)maxDev=d;err+=d*d;}if(maxDev>(tol/2)*wMax+1)return {ok:false};return {ok:true,vx:vx,err:err};}function optimalPartition(items,tol){var n=items.length,dp=[{k:0,err:0,parts:[]}];for(var i=1;i<=n;i++){var best=null;for(var j=0;j<i;j++){var prev=dp[j],sp=clusterSpec(items.slice(j,i),tol);if(!sp.ok)continue;var cand={k:prev.k+1,err:prev.err+sp.err,parts:prev.parts.concat([{from:j,to:i,vx:sp.vx}])};if(!best||cand.k<best.k||(cand.k===best.k&&cand.err<best.err))best=cand;}dp.push(best);}return dp[n]?dp[n].parts:[];}function cluster(){var els=[].slice.call(document.querySelectorAll('[data-verse-block="1"]'));resetAll(els);var tol=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--verse-cluster-tolerance'))||0.30;var items=els.map(function(e){var r=e.getBoundingClientRect();var p=e.parentElement,pr=p?p.getBoundingClientRect():r;var pcs=p?getComputedStyle(p):null;var padL=pcs?parseFloat(pcs.paddingLeft)||0:0,padR=pcs?parseFloat(pcs.paddingRight)||0:0;var innerLeft=pr.left+padL,innerRight=pr.right-padR,innerW=Math.max(0,innerRight-innerLeft);var sec=e.closest('section'),h=sec?sec.querySelector('[data-verse-heading="1"]'):null;var directAfter=Boolean(h&&h.nextElementSibling===e);var anchorVx=null,anchorW=0;if(directAfter&&r.width<innerW*0.96){var target=h.querySelector('.heading-text')||h,hr=target.getBoundingClientRect();if(hr.width>0&&Math.abs(r.width-hr.width)/Math.max(r.width,hr.width)<=tol){anchorVx=hr.left;anchorW=hr.width;}}return {el:e,w:r.width,innerLeft:innerLeft,innerRight:innerRight,full:r.width>=innerW*0.96,centerVx:innerLeft+(innerW-r.width)/2,anchorVx:anchorVx,anchorW:anchorW};});optimalPartition(items,tol).forEach(function(part){if(part.vx===null)return;for(var idx=part.from;idx<part.to;idx++){var it=items[idx],off=Math.max(0,part.vx-it.innerLeft);it.el.style.marginLeft=off.toFixed(2)+'px';it.el.style.marginRight='auto';}});measureHeadingWidths(els);}function boot(){if(document.querySelector('[data-verse-block="1"]'))document.documentElement.setAttribute('data-align','center');enhanceOptics();randomizeBands();cluster();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cluster);var t=0;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(cluster,80);});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();})();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
-<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
+<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"></span></nav>
 <button aria-label="Тема: авто (по солнцу) — переключить" class="theme-toggle" data-theme-toggle="" type="button">◐</button><script>(function(){var STATES=["auto", "day", "night"],GLYPHS={"auto": "◐", "day": "☀", "night": "☾"},LABELS={"auto": "Тема: авто (по солнцу)", "day": "Тема: дневная", "night": "Тема: ночная"},STORAGE_KEY="theme.v1",MODE_VALUES=["day", "night"],SUFFIX=" — переключить",CYCLE=["day", "night"],MODE_ATTR="data-theme";var btn=document.querySelector("[data-theme-toggle]");if(!btn)return;function current(){var s=null;try{s=localStorage.getItem(STORAGE_KEY);}catch(e){}return (MODE_VALUES.indexOf(s)!==-1)?s:STATES[0];}function paint(st){btn.textContent=GLYPHS[st]||GLYPHS[STATES[0]];btn.setAttribute("aria-label",(LABELS[st]||LABELS[STATES[0]])+SUFFIX);}paint(current());function rendered(){var a=null;try{a=document.documentElement.getAttribute(MODE_ATTR);}catch(e){}return (CYCLE.indexOf(a)!==-1)?a:null;}btn.addEventListener("click",function(){var seen=rendered();var i=CYCLE.indexOf(seen);var next=CYCLE[(i+1)%CYCLE.length];try{localStorage.setItem(STORAGE_KEY,next);}catch(e){}if(window.__applyTheme)window.__applyTheme();paint(next);});})();</script>
 <main id="main" role="main">
-<article class="article-wrapper">
-<section aria-labelledby="getbusy-heading" class="board getbusy" id="getbusy">
-<h1 data-case="upper" id="getbusy-heading">Доступ для учеников</h1>
+<div class="content-wrapper">
+<header class="subpage-header">
+<h2 data-case="upper" data-role="subpage-title" id="getbusy-heading">Доступ для учеников</h2>
+</header>
+<section aria-labelledby="getbusy-heading" class="getbusy" id="getbusy">
+<div class="section-body" data-verse-block="1">
 <p class="getbusy-note">Укажите эл. почту покупки — отправим ссылку доступа в кабинет.</p>
 <noscript><p class="getbusy-status">Для автоматической отправки ссылки нужен JavaScript. Напишите на access@olgarozet.ru с адреса покупки — пришлем ссылку.</p></noscript>
 <form class="signup-form" id="getbusy-resend" novalidate="">
-<label class="signup-label" for="getbusy-email">Отправить ссылку доступа повторно</label>
-<input aria-describedby="getbusy-status" autocapitalize="off" autocomplete="email" autocorrect="off" class="signup-input" enterkeyhint="send" id="getbusy-email" inputmode="email" name="email" placeholder="you@example.com" required="" spellcheck="false" type="email"/>
+<label class="signup-label" for="getbusy-email">Эл. почта</label>
+<input aria-describedby="getbusy-status" autocapitalize="off" autocomplete="email" autocorrect="off" class="signup-input" enterkeyhint="send" id="getbusy-email" inputmode="email" name="email" placeholder="ваша@электронная.почта" required="" spellcheck="false" type="email"/>
 <p class="getbusy-status" hidden="" id="getbusy-typo"></p>
 <button class="cta" id="getbusy-submit" type="submit">Отправить ссылку</button>
 <p aria-live="polite" class="getbusy-status" hidden="" id="getbusy-status" role="status"></p>
 </form>
-<script id="getbusy-cfg" type="application/json">{"url": "https://getbusy.olgarozet.ru/enter/resend", "ok": "Если покупка на эту эл. почту найдена, ссылка доступа придёт на почту.", "bad": "Проверьте эл. почту и попробуйте снова.", "err": "Не удалось отправить запрос. Попробуйте чуть позже.", "timeout_ms": 12000, "typo_hint": "Имели в виду {suggested}?", "typo_apply": "Исправить", "typo_domains": {"gamil.com": "gmail.com", "gmial.com": "gmail.com", "gnail.com": "gmail.com", "gmail.ru": "gmail.com", "gmal.com": "gmail.com", "gmai.com": "gmail.com", "yandx.ru": "yandex.ru", "yadnex.ru": "yandex.ru", "yanex.ru": "yandex.ru", "yande.ru": "yandex.ru", "mial.ru": "mail.ru", "mal.ru": "mail.ru", "maik.ru": "mail.ru", "mail.con": "mail.ru", "icloud.con": "icloud.com", "icoud.com": "icloud.com", "outlok.com": "outlook.com", "bk.con": "bk.ru", "inbox.con": "inbox.ru", "list.con": "list.ru"}}</script>
+<p class="getbusy-support">Вопросы — на <a href="mailto:access@olgarozet.ru">access@olgarozet.ru</a>.</p>
+<script id="getbusy-cfg" type="application/json">{"url": "https://getbusy.olgarozet.ru/enter/resend", "busy": "Отправляем…", "ok": "Если покупка на эту эл. почту найдена, мы отправили ссылку доступа. Проверьте почту и папку «Спам».", "bad": "Проверьте эл. почту и попробуйте снова.", "err": "Не удалось отправить запрос. Попробуйте чуть позже.", "timeout_ms": 12000, "typo_hint": "Имели в виду {suggested}?", "typo_apply": "Исправить", "typo_domains": {"gamil.com": "gmail.com", "gmial.com": "gmail.com", "gnail.com": "gmail.com", "gmail.ru": "gmail.com", "gmal.com": "gmail.com", "gmai.com": "gmail.com", "yandx.ru": "yandex.ru", "yadnex.ru": "yandex.ru", "yanex.ru": "yandex.ru", "yande.ru": "yandex.ru", "mial.ru": "mail.ru", "mal.ru": "mail.ru", "maik.ru": "mail.ru", "mail.con": "mail.ru", "icloud.con": "icloud.com", "icoud.com": "icloud.com", "outlok.com": "outlook.com", "bk.con": "bk.ru", "inbox.con": "inbox.ru", "list.con": "list.ru"}}</script>
 <script>
       (function(){
         var cfg = JSON.parse(document.getElementById('getbusy-cfg').textContent);
@@ -116,7 +122,7 @@
           if (!v || !inp.validity.valid) { inp.setAttribute('aria-invalid', 'true'); say(cfg.bad); inp.focus(); return; }
           inp.removeAttribute('aria-invalid');
           btn.disabled = true;
-          say('');
+          say(cfg.busy || '');
           var body = new URLSearchParams();
           body.set('email', v);
           var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -133,41 +139,11 @@
         });
       })();
       </script>
-</section>
-</article>
-</main>
-<footer>
-<div class="footer-content" style="--natural-w:1024px;--natural-r:1">
-<a aria-label="Instagram" class="social-icon" href="https://instagram.com/olga_rozet"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg></a>
-<img alt="Ольга Розет" class="footer-portrait day" decoding="sync" fetchpriority="high" height="1024" loading="eager" src="/olga_footer.webp" width="1024"/>
-<img alt="Ольга Розет" class="footer-portrait night" decoding="sync" height="1024" loading="eager" src="/olga_footer_night.webp" width="1024"/>
-<a aria-label="Telegram" class="social-icon" href="https://t.me/olga_rozet"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a>
 </div>
-<a aria-label="Наверх" class="scroll-top" data-action="scroll-top" href="#" title="Наверх">
-<svg fill="none" height="40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="40"><path d="M12 20V4M5 11l7-7 7 7"></path></svg>
-</a>
-</footer>
-<script>
-const footer = document.querySelector('.footer-content');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-}, { threshold: 0.1 });
-document.addEventListener('click', (ev) => {
-  const act = ev.target && ev.target.closest && ev.target.closest('[data-action]');
-  if (!act) return;
-  const kind = act.getAttribute('data-action');
-  if (kind === 'scroll-top') { ev.preventDefault(); window.scrollTo(0, 0); }
-  else if (kind === 'print') {
-    const waits = Array.from(document.querySelectorAll('img[loading="lazy"]')).map((img) => {
-      img.loading = 'eager';
-      return img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); });
-    });
-    Promise.race([Promise.all(waits), new Promise((r) => setTimeout(r, 3500))]).then(() => window.print());
-  }
-});
-observer.observe(footer);
-</script>
-<link href="/media.css" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js"></script>
+</section>
+</div>
+</main>
+<link href="/media.css?v=10d2c1d1f1" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js?v=63709b9e1e"></script>
 <script>
 (function(){
   function _applyWindows(){
