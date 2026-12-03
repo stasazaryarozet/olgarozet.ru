@@ -8,7 +8,11 @@
 <title>Ольга Розет — Искусство</title>
 <meta content="Искусство — Ольга Розет" name="description"/>
 <link href="https://olgarozet.ru/art/" rel="canonical"/>
-<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Journal" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/feed.xml" rel="alternate" title="Ольга Розет" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Ольга Розет — Журнал" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/action/feed.xml" rel="alternate" title="Ольга Розет — Действие" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/travels/feed.xml" rel="alternate" title="Ольга Розет — Дизайн-Путешествия" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/walks/feed.xml" rel="alternate" title="Ольга Розет — Прогулки" type="application/rss+xml"/>
 <meta content="website" property="og:type"/>
 <meta content="Ольга Розет — Искусство" property="og:title"/>
 <meta content="Искусство — Ольга Розет" property="og:description"/>
@@ -27,7 +31,7 @@
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-700-normal.woff2" rel="preload" type="font/woff2"/>
 <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
-<meta content="#111111" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="#000000" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <script>
 (function(){
   var MODE_ATTR="data-theme", MODE_VALUES=["day", "night"], STORAGE_KEY="theme.v1";
@@ -58,13 +62,16 @@
   setInterval(window.__applyTheme, 300000);
 })();
 </script>
-<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=fa6ddfac71"); @import url("/styles.css?v=a40f4b9488");</style>
+<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=f5b779ffa4"); @import url("/styles.css?v=fb8573d830");</style>
+<script>
+(function(){function run(){document.querySelectorAll('.gallery[data-shuffle="1"]').forEach(function(g){var kids=Array.prototype.slice.call(g.children);for(var i=kids.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=kids[i];kids[i]=kids[j];kids[j]=tmp;}var frag=document.createDocumentFragment();kids.forEach(function(k){frag.appendChild(k);});g.appendChild(frag);});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+</script>
 </head>
 <body>
-<nav class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
+<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
 <main id="main" role="main">
 <div class="progress-bar" id="progress"></div>
-<main class="gallery">
+<div class="gallery" data-shuffle="1">
 <div class="artwork"><img alt="Наш Монгол" loading="lazy" src="/art/img/7de7a040e91e-ca372962.jpg"/></div>
 <div class="artwork"><img alt="Бузина" loading="lazy" src="/art/img/ef9993fa114d-ca372962.jpg"/></div>
 <div class="artwork"><img alt="Ящерицы и шишки" loading="lazy" src="/art/img/47bf6bf5054e-ca372962.jpg"/></div>
@@ -163,7 +170,7 @@
 <div class="artwork"><img alt="Ольга Розет — Произведение" loading="lazy" src="/art/img/work-013-full.jpg"/></div>
 <div class="artwork"><img alt="Ольга Розет — Произведение" loading="lazy" src="/art/img/z_4f61effe.jpg"/></div>
 <div class="artwork"><img alt="Ольга Розет — Произведение" loading="lazy" src="/art/img/zoloto_lyubvi.jpg"/></div>
-</main>
+</div>
 </main>
 <script>
 (function(){
