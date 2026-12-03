@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T23:28:24+00:00",
+ "at": "2026-12-03T00:20:45+00:00",
  "domain": [
   ".state/engage/olgarozet/slots.json",
   "config/code_dirs.txt",
@@ -365,6 +365,7 @@
   "knowledge/system/specifications/substrate-fibration.md",
   "knowledge/system/specifications/substrate-shim.md",
   "knowledge/system/specifications/subsystem-access-grant.md",
+  "knowledge/system/specifications/subsystem-account-wire.md",
   "knowledge/system/specifications/subsystem-acquire.md",
   "knowledge/system/specifications/subsystem-adversarial-exchange.md",
   "knowledge/system/specifications/subsystem-agent-integration.md",
@@ -511,6 +512,8 @@
   "knowledge/system/specifications/subsystem-ufs-workload-portability.md",
   "knowledge/system/specifications/subsystem-utterance-personalisation.md",
   "knowledge/system/specifications/subsystem-video-corrections.md",
+  "knowledge/system/specifications/subsystem-vpn-cli.md",
+  "knowledge/system/specifications/subsystem-vps-power.md",
   "knowledge/system/specifications/subsystem-web-ingest.md",
   "knowledge/system/specifications/subsystem-whatsapp.md",
   "knowledge/system/specifications/subsystem-wifi-credential.md",
@@ -656,6 +659,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "5a5fc59c1580b31b014f86b1a3b9ae4b921afae4",
- "src_oid": "3708d74f4bb95b16"
+ "rev": "ecb822910faf0ec9f5384dc24d7accc59a83ae16",
+ "src_oid": "ad3bfad42ecc2a65"
 }
