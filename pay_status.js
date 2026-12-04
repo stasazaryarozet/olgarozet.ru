@@ -303,6 +303,8 @@
   function readBody(body) { return body && typeof body.state === 'string' ? body : {error: 'http'}; }
 
   // ОДНО чтение статуса — и для живого опроса, и для возврата по хэшу, и для ввода кода.
+  // P1-4: AbortController с тем же порогом (cfg.timeout_ms || cfg.client_wait_ms), чтобы зависший
+  // fetch не замораживал inflight=true навечно.
   function check(cfg, key, fetchFn, directHash) {
     var slot = (cfg.params || []).length === 1 ? '{' + cfg.params[0] + '}' : null;
     if (!slot) return Promise.resolve({error: 'params'});
@@ -310,7 +312,15 @@
       : (directHash && HEX64.test(String(directHash)) ? Promise.resolve(String(directHash).toLowerCase())
          : Promise.reject(new Error('status_hash: empty member')));
     return hashP.then(function (h) {
-      return (fetchFn || root.fetch)(cfg.url.split(slot).join(h), {cache: 'no-store'});
+      var waitMs = Number(cfg.timeout_ms || cfg.client_wait_ms || 0);
+      var ac = (waitMs > 0 && typeof root.AbortController === 'function') ? new root.AbortController() : null;
+      var tid = ac ? root.setTimeout(function () { try { ac.abort(); } catch (_) {} }, waitMs) : null;
+      var opts = ac ? {cache: 'no-store', signal: ac.signal} : {cache: 'no-store'};
+      var clear = function () { if (tid !== null) root.clearTimeout(tid); };
+      return Promise.resolve((fetchFn || root.fetch)(cfg.url.split(slot).join(h), opts)).then(
+        function (r) { clear(); return r; },
+        function (err) { clear(); throw err; }
+      );
     }).then(function (r) {
       return r.json().then(readBody, function () { return {error: 'http'}; });
     }).catch(function () { return {error: 'network'}; });

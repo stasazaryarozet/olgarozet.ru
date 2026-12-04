@@ -954,6 +954,42 @@
       return title ? title + '\n' + body : body;
     }).filter(Boolean).join('\n\n---\n\n');
   }/*/fn:formatAllWorksheets*/
+  /*fn:parseWorksheetsText*/function parseWorksheetsText(text, labelToId, nowMs) {
+    var notes = {};
+    var notesTs = {};
+    var map = labelToId || {};
+    var ts = (typeof nowMs === 'number' && isFinite(nowMs)) ? nowMs : 0;
+    var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    var curId = null;
+    var curBuf = [];
+    function flush() {
+      if (!curId) return;
+      var val = curBuf.join('\n').trim();
+      if (val) {
+        notes[curId] = val;
+        notesTs[curId] = ts;
+      }
+      curId = null;
+      curBuf = [];
+    }
+    lines.forEach(function (line) {
+      var trimmed = line.trim();
+      if (trimmed === '---') { flush(); return; }
+      var ci = line.indexOf(': ');
+      if (ci > 0) {
+        var lbl = line.slice(0, ci).trim();
+        if (Object.prototype.hasOwnProperty.call(map, lbl)) {
+          flush();
+          curId = map[lbl];
+          curBuf.push(line.slice(ci + 2));
+          return;
+        }
+      }
+      if (curId) curBuf.push(line);
+    });
+    flush();
+    return { notes: notes, notes_ts: notesTs, checks: {} };
+  }/*/fn:parseWorksheetsText*/
   function worksheetPairs(fs) {
     return Array.prototype.map.call(fs.querySelectorAll('textarea[data-keep-text]'), function (ta) {
       var row = ta.closest('.worksheet-row');
@@ -1266,6 +1302,52 @@
       btn.addEventListener('click', function () {
         var out = formatAllWorksheets(allWorksheetGroups());
         exportTextWithFallback(out, function () { flashDone(btn, st); });
+      });
+    });
+    document.querySelectorAll('[data-worksheet-import-all]').forEach(function (btn) {
+      if (btn.dataset.armed) return;
+      btn.dataset.armed = '1';
+      var st = { timer: null };
+      function applyImported(raw) {
+        if (!raw || !String(raw).trim()) return;
+        var labelToId = {};
+        document.querySelectorAll('textarea[data-keep-text]').forEach(function (ta) {
+          var id = ta.getAttribute('data-keep-text');
+          var row = ta.closest('.worksheet-row');
+          var lbl = row && row.querySelector('.worksheet-label');
+          if (id && lbl) labelToId[lbl.textContent.trim()] = id;
+        });
+        // Pass ts=0 so mergeWorkbookState fills empty fields without clobbering newer cabinet edits
+        var imported = parseWorksheetsText(raw, labelToId, 0);
+        if (!Object.keys(imported.notes).length) return;
+        var merged = mergeWorkbookState(collectWorkbookState(), imported);
+        if (merged.changedLocal || merged.dirtyRemote) {
+          document.querySelectorAll('textarea[data-keep-text]').forEach(function (ta) {
+            var id = ta.getAttribute('data-keep-text');
+            if (id && Object.prototype.hasOwnProperty.call(merged.notes, id) && ta.value !== merged.notes[id]) {
+              ta.value = merged.notes[id];
+              store('set', textKeyOf(ta), ta.value);
+              store('set', textTsKeyOf(ta), String(merged.notes_ts[id] || Date.now()));
+              syncWorksheet(ta.closest('.exercise-worksheet'), !!ta.value, { skipGlobal: true, targetTa: ta });
+            }
+          });
+          syncGlobalWorkbook();
+          pushWorkbookRemote();
+          flashDone(btn, st);
+        }
+      }
+      btn.addEventListener('click', function () {
+        var promptMsg = btn.getAttribute('data-prompt') || '';
+        if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+          navigator.clipboard.readText().then(function (txt) {
+            if (txt && String(txt).trim()) applyImported(txt);
+            else if (typeof window.prompt === 'function') applyImported(window.prompt(promptMsg, '') || '');
+          }).catch(function () {
+            if (typeof window.prompt === 'function') applyImported(window.prompt(promptMsg, '') || '');
+          });
+        } else if (typeof window.prompt === 'function') {
+          applyImported(window.prompt(promptMsg, '') || '');
+        }
       });
     });
     function eagerizeImagesForPrint() {
