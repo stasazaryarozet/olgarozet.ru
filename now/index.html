@@ -62,7 +62,7 @@
   setInterval(window.__applyTheme, 300000);
 })();
 </script>
-<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=f5b779ffa4"); @import url("/styles.css?v=fb8573d830");</style>
+<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=20ef616c2e"); @import url("/styles.css?v=756a6d1636");</style>
 <link as="image" fetchpriority="high" href="/olga_footer.webp" rel="preload"/>
 <style>
   [data-bf-mode="text"] [data-bf-probe], [data-bf-mode="text"][data-bf-probe], .bf, .bf * { overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important; }
@@ -328,15 +328,36 @@
     return Array.from(seen);
   }
   let didInitial = false;
-  const toggleRoots = new Set();
-  let toggleRaf = 0;
+  const scopedRoots = new Set();
+  let scopedRaf = 0;
+  function scheduleScopedFit(r) {
+    if (!r) return;
+    scopedRoots.add(r);
+    if (!scopedRaf) {
+      scopedRaf = requestAnimationFrame(() => {
+        scopedRaf = 0;
+        const batch = Array.from(scopedRoots);
+        scopedRoots.clear();
+        evaluateBiform(batch);
+      });
+    }
+  }
   function evaluateBiform(root) {
     didInitial = true;
     const isWholeDoc = !root || root === document || (Array.isArray(root) && root.includes(document));
-    if (isWholeDoc && toggleRaf) {
-      cancelAnimationFrame(toggleRaf);
-      toggleRaf = 0;
-      toggleRoots.clear();
+    if (isWholeDoc && scopedRaf) {
+      cancelAnimationFrame(scopedRaf);
+      scopedRaf = 0;
+      scopedRoots.clear();
+    } else if (scopedRoots.size && root) {
+      const rs = Array.isArray(root) ? root : [root];
+      for (const prev of Array.from(scopedRoots)) {
+        if (rs.some(x => x === prev || (x && x.contains && x.contains(prev)))) scopedRoots.delete(prev);
+      }
+      if (!scopedRoots.size && scopedRaf) {
+        cancelAnimationFrame(scopedRaf);
+        scopedRaf = 0;
+      }
     }
     activeVisCache = new WeakMap();
     activeDisplayCache = new WeakMap();
@@ -447,23 +468,16 @@
   }, {passive: true});
   document.addEventListener('toggle', e => {
     const t = e.target;
+    if (window.__delaBulkToggled && window.__delaBulkToggled.has(t)) return;
     if (!t || !t.closest) return;
     const sel = '[' + S.scope_attr + ']';
     const host = t.closest(sel);
     if (!host && !(t.querySelector && t.querySelector(sel))) return;
-    toggleRoots.add(host ? host.parentElement || document : t);
-    if (!toggleRaf) {
-      toggleRaf = requestAnimationFrame(() => {
-        toggleRaf = 0;
-        const batch = Array.from(toggleRoots);
-        toggleRoots.clear();
-        evaluateBiform(batch);
-      });
-    }
+    scheduleScopedFit(host ? host.parentElement || document : t);
   }, true);
   document.addEventListener('change', e => {
     const host = e.target && e.target.closest && e.target.closest('[' + S.scope_attr + ']');
-    if (host) evaluateBiform(host.parentElement || document);
+    if (host) scheduleScopedFit(host.parentElement || document);
   }, true);
 })();
 </script>
@@ -519,7 +533,7 @@ document.addEventListener('click', (ev) => {
 });
 observer.observe(footer);
 </script>
-<link href="/media.css?v=10d2c1d1f1" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js?v=63709b9e1e"></script>
+<link href="/media.css?v=744681fc8d" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js?v=4c77ad0234"></script>
 <script>
 (function(){
   function _applyWindows(){

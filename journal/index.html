@@ -5,20 +5,24 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>Ольга Розет — Journal</title>
-<meta content="Journal — Ольга Розет" name="description"/>
+<title>Ольга Розет — Журнал</title>
+<meta content="Журнал — Ольга Розет" name="description"/>
 <link href="https://olgarozet.ru/journal/" rel="canonical"/>
-<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Journal" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/feed.xml" rel="alternate" title="Ольга Розет" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Ольга Розет — Журнал" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/action/feed.xml" rel="alternate" title="Ольга Розет — Действие" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/travels/feed.xml" rel="alternate" title="Ольга Розет — Дизайн-Путешествия" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/walks/feed.xml" rel="alternate" title="Ольга Розет — Прогулки" type="application/rss+xml"/>
 <meta content="website" property="og:type"/>
-<meta content="Ольга Розет — Journal" property="og:title"/>
-<meta content="Journal — Ольга Розет" property="og:description"/>
+<meta content="Ольга Розет — Журнал" property="og:title"/>
+<meta content="Журнал — Ольга Розет" property="og:description"/>
 <meta content="Ольга Розет" property="og:site_name"/>
 <meta content="https://olgarozet.ru/journal/" property="og:url"/>
 <meta content="https://olgarozet.ru/olga_footer.png" property="og:image"/>
 <meta content="ru_RU" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Ольга Розет — Journal" name="twitter:title"/>
-<meta content="Journal — Ольга Розет" name="twitter:description"/>
+<meta content="Ольга Розет — Журнал" name="twitter:title"/>
+<meta content="Журнал — Ольга Розет" name="twitter:description"/>
 <meta content="https://olgarozet.ru/olga_footer.png" name="twitter:image"/>
 <link href="/favicon.ico" rel="icon" sizes="32x32"/>
 <link href="/favicon.png" rel="icon" type="image/png"/>
@@ -27,7 +31,7 @@
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-700-normal.woff2" rel="preload" type="font/woff2"/>
 <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
-<meta content="#111111" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="#000000" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <script>
 (function(){
   var MODE_ATTR="data-theme", MODE_VALUES=["day", "night"], STORAGE_KEY="theme.v1";
@@ -58,314 +62,145 @@
   setInterval(window.__applyTheme, 300000);
 })();
 </script>
-<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=fa6ddfac71"); @import url("/styles.css?v=a40f4b9488");</style>
-<style>
-  [data-bf-mode="text"] [data-bf-probe], [data-bf-mode="text"][data-bf-probe], .bf, .bf * { overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important; }
-  .bf { position: relative; display: inline; }
-  .bf > .bf-i { display: none; font-style: normal; font-weight: 500; text-decoration: none; line-height: 1; }
-  [data-bf-mode="ico"] .bf > .bf-t {
-    position: absolute !important; left: 0 !important; top: 0 !important;
-    width: 1px !important; height: 1px !important; padding: 0 !important; margin: 0 !important;
-    overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important;
-    white-space: nowrap !important; border: 0 !important;
-  }
-  [data-bf-mode="ico"] .bf > .bf-i { display: inline; }
-  @media (scripting: none) and (max-width: 480px) {
-    [data-bf-scope] .bf > .bf-t {
-      position: absolute !important; left: 0 !important; top: 0 !important;
-      width: 1px !important; height: 1px !important; padding: 0 !important; margin: 0 !important;
-      overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important;
-      white-space: nowrap !important; border: 0 !important;
-    }
-    [data-bf-scope] .bf > .bf-i { display: inline; }
-  }
-</style>
+<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=20ef616c2e"); @import url("/styles.css?v=756a6d1636");</style>
+<link as="image" fetchpriority="high" href="/olga_footer.webp" rel="preload"/>
 <script>
-(function(){
-  const S = {"cls_root": "bf", "cls_text": "bf-t", "cls_icon": "bf-i", "scope_attr": "data-bf-scope", "mode_attr": "data-bf-mode", "probe_attr": "data-bf-probe", "rank_attr": "data-bf-rank", "txt": "text", "ico": "ico", "row": "row", "flow": "flow"};
-  const P = {"max_line_aspect": 1.35, "min_readable_word_ch": 9.0, "tolerance_px": 1};
-  const chCache = new Map();
-  const autoTitled = new WeakSet();
-  let measureCtx = null;
-  let sharedRange = null;
-  function isVis(el) {
-    if (!el || !el.isConnected || el.offsetParent === null) return false;
-    if (el.closest('[hidden], [aria-hidden="true"]')) return false;
-    for (let cur = el.parentElement; cur; cur = cur.parentElement) {
-      if (cur.tagName === 'DETAILS' && !cur.open) {
-        const sum = cur.firstElementChild;
-        if (!sum || sum.tagName !== 'SUMMARY' || !sum.contains(el)) return false;
-      }
-    }
-    return true;
-  }
-  function chPxOf(el) {
-    const cs = getComputedStyle(el);
-    const fontKey = cs.font || (cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily);
-    const hit = chCache.get(fontKey);
-    if (hit !== undefined) return hit;
-    if (!measureCtx) {
-      const cv = document.createElement('canvas');
-      measureCtx = cv.getContext && cv.getContext('2d');
-    }
-    let w = 0;
-    if (measureCtx) {
-      measureCtx.font = fontKey;
-      w = measureCtx.measureText('0').width;
-      if (!(w > 0)) {
-        measureCtx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-        w = measureCtx.measureText('0').width;
-      }
-    }
-    chCache.set(fontKey, w);
-    return w;
-  }
-  function rawLineRects(el) {
-    if (getComputedStyle(el).display === 'inline') {
-      return Array.from(el.getClientRects()).filter(r => r.width > 0 && r.height > 0);
-    }
-    if (!sharedRange) sharedRange = document.createRange();
-    const out = [];
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    let n = walker.nextNode();
-    while (n) {
-      if (n.nodeValue && n.nodeValue.trim()) {
-        const p = n.parentElement;
-        if (isVis(p)) {
-          sharedRange.selectNodeContents(n);
-          for (const r of sharedRange.getClientRects()) {
-            if (r.width > 0 && r.height > 0) out.push(r);
-          }
-        }
-      }
-      n = walker.nextNode();
-    }
-    return out.length ? out : Array.from(el.getClientRects()).filter(r => r.width > 0 && r.height > 0);
-  }
-  function lineBoxCount(el) {
-    const rects = rawLineRects(el).sort((a, b) => (a.top - b.top) || (a.bottom - b.bottom));
-    return rects.length <= 1 ? rects.length : rects.slice(1).reduce(
-      (acc, r) => (r.top >= acc.bottom - P.tolerance_px
-        ? { lines: acc.lines + 1, bottom: r.bottom }
-        : { lines: acc.lines, bottom: Math.max(acc.bottom, r.bottom) }),
-      { lines: 1, bottom: rects[0].bottom }
-    ).lines;
-  }
-  function boxHostOf(t, boundary) {
-    let h = t.parentElement && t.parentElement.parentElement;
-    while (h && h !== boundary && getComputedStyle(h).display === 'inline') {
-      h = h.parentElement;
-    }
-    return h;
-  }
-  function rowNeedsIco(el) {
-    if (el.scrollWidth > el.clientWidth + P.tolerance_px) return true;
-    const p = el.parentElement;
-    if (p) {
-      const pcs = getComputedStyle(p);
-      if ((pcs.display === 'flex' || pcs.display === 'inline-flex') && pcs.flexDirection.startsWith('row') && pcs.flexWrap !== 'nowrap') {
-        const firstVis = Array.from(p.children).find(k => isVis(k));
-        if (firstVis && firstVis !== el) {
-          const r1 = firstVis.getBoundingClientRect();
-          const r2 = el.getBoundingClientRect();
-          if (r1.height > 0 && r2.height > 0 && r2.top >= r1.bottom - P.tolerance_px && r2.width < p.clientWidth - P.tolerance_px) return true;
-        }
-      }
-    }
-    const kids = Array.from(el.children).filter(k => isVis(k));
-    if (kids.length < 2) return false;
-    const rects = kids.map(k => k.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0);
-    if (rects.length < 2) return false;
-    const minBottom = Math.min(...rects.map(r => r.bottom));
-    return rects.some(r => r.top >= minBottom - P.tolerance_px);
-  }
-  function probeVerticalOrTorn(p) {
-    if (!isVis(p)) return false;
-    const minW = P.min_readable_word_ch * chPxOf(p);
-    const cw = p.clientWidth;
-    if (cw > 0 && p.scrollWidth > cw + P.tolerance_px) return true;
-    if (cw > 0 && cw < minW) return true;
-    const r = p.getBoundingClientRect();
-    if (r.width <= 0 || r.height <= 0) return false;
-    return lineBoxCount(p) > 1 && (r.height / Math.max(r.width, 1)) > P.max_line_aspect;
-  }
-  let _measureCanvas = null;
-  function controlTextNeedPx(ctl) {
-    const cs = getComputedStyle(ctl);
-    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0)
-      + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
-    const txt = ctl.tagName === 'SELECT'
-      ? ((ctl.options && ctl.selectedIndex >= 0 && ctl.options[ctl.selectedIndex]) ? ctl.options[ctl.selectedIndex].text : '')
-      : (ctl.value || ctl.placeholder || '');
-    if (!txt) return 0;
-    _measureCanvas = _measureCanvas || document.createElement('canvas');
-    const g = _measureCanvas.getContext && _measureCanvas.getContext('2d');
-    const fs = parseFloat(cs.fontSize) || 16;
-    const textW = g ? ((g.font = cs.font || (fs + 'px sans-serif')), g.measureText(txt).width) : txt.length * chPxOf(ctl);
-    const chromeW = ctl.tagName === 'SELECT' ? Math.ceil(fs * 1.8) : 4;
-    return textW + padX + chromeW;
-  }
-  function controlSqueezed(el) {
-    const labels = Array.from(el.querySelectorAll('label'));
-    return labels.some(lb => {
-      const bf = lb.querySelector('.' + S.cls_root);
-      const ctl = lb.querySelector('select,input');
-      if (!bf || !ctl || !isVis(lb)) return false;
-      const bfRect = bf.getBoundingClientRect();
-      const ctlRect = ctl.getBoundingClientRect();
-      if (bfRect.height > 0 && ctlRect.height > 0 && (ctlRect.top >= bfRect.bottom - P.tolerance_px || bfRect.top >= ctlRect.bottom - P.tolerance_px)) {
-        return true;
-      }
-      const textSized = ctl.tagName === 'SELECT' || !/^(checkbox|radio)$/i.test(ctl.type || '');
-      if (!textSized || ctlRect.width <= 0) return false;
-      if (ctlRect.width < P.min_readable_word_ch * chPxOf(ctl)) return true;
-      const needPx = controlTextNeedPx(ctl);
-      return needPx > 0 && ctlRect.width + P.tolerance_px < needPx;
-    });
-  }
-  function flowNeedsIcoCore(el) {
-    if (el.scrollWidth > el.clientWidth + P.tolerance_px) return true;
-    const probes = Array.from(el.querySelectorAll('[' + S.probe_attr + ']'));
-    if (probes.some(probeVerticalOrTorn)) return true;
-    const texts = Array.from(el.querySelectorAll('.' + S.cls_root + ' > .' + S.cls_text));
-    return texts.some(t => {
-      const host = boxHostOf(t, el);
-      if (!isVis(host)) return false;
-      if (host.clientWidth > 0 && host.scrollWidth > host.clientWidth + P.tolerance_px) return true;
-      const r = t.getBoundingClientRect();
-      if (host.clientWidth > 0 && r.width > host.clientWidth + P.tolerance_px) return true;
-      if (lineBoxCount(t) <= 1) return false;
-      const minW = P.min_readable_word_ch * chPxOf(t);
-      if (host.clientWidth > 0 && host.clientWidth < minW) return true;
-      return r.width > 0 && r.height > 0 && (r.height / Math.max(r.width, 1)) > P.max_line_aspect;
-    });
-  }
-  function flowNeedsIco(el) {
-    return flowNeedsIcoCore(el) || controlSqueezed(el);
-  }
-  function squeezedControlWidthSum(el) {
-    return Array.from(el.querySelectorAll('label select, label input'))
-      .filter(c => isVis(c))
-      .reduce((acc, c) => acc + c.getBoundingClientRect().width, 0);
-  }
-  function ensureTips(scope) {
-    scope.querySelectorAll('.' + S.cls_root).forEach(bf => {
-      const host = bf.closest('[title]') || bf;
-      if (!host.getAttribute('title')) {
-        const t = bf.querySelector('.' + S.cls_text);
-        const full = ((t && t.textContent) || '').replace(/\s+/g, ' ').trim();
-        if (full) {
-          bf.setAttribute('title', full);
-          autoTitled.add(bf);
-        }
-      }
-    });
-  }
-  function clearAutoTips(scope) {
-    scope.querySelectorAll('.' + S.cls_root).forEach(bf => {
-      if (autoTitled.has(bf) && !bf.closest('[' + S.mode_attr + '="' + S.ico + '"]')) {
-        bf.removeAttribute('title');
-        autoTitled.delete(bf);
-      }
-    });
-  }
-  function needsIco(s) {
-    return s.getAttribute(S.scope_attr) === S.row ? rowNeedsIco(s) : flowNeedsIco(s);
-  }
-  function groupsOf(s) {
-    return Array.from(s.querySelectorAll('[' + S.rank_attr + ']'))
-      .filter(g => g.closest('[' + S.scope_attr + ']') === s && Number.isFinite(parseFloat(g.getAttribute(S.rank_attr))));
-  }
-  function fitByGroups(s) {
-    // Pure order: ascending declared rank; each step is written THEN re-measured (the measurement
-    // is of the substituted layout, so this phase is sequential by its subject). First fit stops.
-    const groups = groupsOf(s);
-    const ranks = Array.from(new Set(groups.map(g => parseFloat(g.getAttribute(S.rank_attr))))).sort((a, b) => a - b);
-    const done = [];
-    for (const r of ranks) {
-      groups.filter(g => parseFloat(g.getAttribute(S.rank_attr)) === r).forEach(g => { g.setAttribute(S.mode_attr, S.ico); done.push(g); });
-      if (!needsIco(s)) {
-        done.forEach(ensureTips);
-        return true;
-      }
-    }
-    done.forEach(g => g.removeAttribute(S.mode_attr));
-    return false;
-  }
-  function evaluateBiform(root) {
-    const doc = root || document;
-    const scopes = Array.from(doc.querySelectorAll('[' + S.scope_attr + ']')).filter(isVis);
-    if (!scopes.length) return;
-    scopes.forEach(s => {
-      s.setAttribute(S.mode_attr, S.txt);
-      groupsOf(s).forEach(g => { g.removeAttribute(S.mode_attr); clearAutoTips(g); });
-    });
-    const decisions = scopes.map(s => {
-      const isFlow = s.getAttribute(S.scope_attr) !== S.row;
-      const core = isFlow ? flowNeedsIcoCore(s) : rowNeedsIco(s);
-      const sq = isFlow && !core ? controlSqueezed(s) : false;
-      return {s, ico: core || sq, onlySqueezed: sq, wBefore: sq ? squeezedControlWidthSum(s) : 0};
-    });
-    decisions.forEach(({s, ico, onlySqueezed, wBefore}) => {
-      if (ico && !fitByGroups(s)) {
-        s.setAttribute(S.mode_attr, S.ico);
-        if (onlySqueezed && controlSqueezed(s) && squeezedControlWidthSum(s) <= wBefore + P.tolerance_px) {
-          s.removeAttribute(S.mode_attr);
-          clearAutoTips(s);
-        } else {
-          ensureTips(s);
-        }
-      } else if (!ico) {
-        s.removeAttribute(S.mode_attr);
-        clearAutoTips(s);
-      }
-    });
-  }
-  window["fitBiform"] = evaluateBiform;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => evaluateBiform(document));
-  else evaluateBiform(document);
-  let raf = 0;
-  window.addEventListener('resize', () => {
-    if (!raf) raf = requestAnimationFrame(() => { raf = 0; evaluateBiform(document); });
-  }, {passive: true});
-  document.addEventListener('toggle', e => {
-    if (e.target) {
-      const host = e.target.closest('[' + S.scope_attr + ']');
-      evaluateBiform(host ? host.parentElement || document : e.target);
-    }
-  }, true);
-  document.addEventListener('change', e => {
-    const host = e.target && e.target.closest && e.target.closest('[' + S.scope_attr + ']');
-    if (host) evaluateBiform(host.parentElement || document);
-  }, true);
-})();
+(function(){var C={"root": "bf", "text": "bf-t", "icon": "bf-i"},K="order:";function apply(b,s,order){var oldest=order==="oldest";s.setAttribute("data-order",oldest?"oldest":"newest");b.setAttribute("aria-pressed",oldest?"true":"false");var lbl=oldest?(b.dataset.labelOn||""):(b.dataset.labelOff||"");if(b.dataset.svgToggle==="1"){if(lbl){b.setAttribute("aria-label",lbl);b.setAttribute("title",lbl);}return;}var sym=oldest?(b.dataset.symbolOn||""):(b.dataset.symbolOff||"");var bf=C.root?b.querySelector("."+C.root):null;var bt=C.text?b.querySelector("."+C.text):null;var bi=C.icon?b.querySelector("."+C.icon):null;if(bt){bt.textContent=lbl;if(bi&&sym)bi.textContent=sym;if(bf&&bf.hasAttribute("title"))bf.setAttribute("title",lbl);}else{b.textContent=lbl;}}function init(){var btns=document.querySelectorAll("[data-order-toggle]");for(var i=0;i<btns.length;i++){(function(b){var target=b.dataset.target||"";var s=target?document.getElementById(target):null;if(!s)return;var saved="";try{saved=localStorage.getItem(K+target)||"";}catch(e){}if(saved==="oldest"||saved==="newest"){apply(b,s,saved);}b.addEventListener("click",function(){var next=s.getAttribute("data-order")==="oldest"?"newest":"oldest";apply(b,s,next);try{localStorage.setItem(K+target,next);}catch(e){}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);});})(btns[i]);}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
 </script>
 <script>
-(function(){var C={"root": "bf", "text": "bf-t", "icon": "bf-i"},K="order:";function apply(b,s,order){var oldest=order==="oldest";s.setAttribute("data-order",oldest?"oldest":"newest");b.setAttribute("aria-pressed",oldest?"true":"false");var lbl=oldest?(b.dataset.labelOn||""):(b.dataset.labelOff||"");var sym=oldest?(b.dataset.symbolOn||""):(b.dataset.symbolOff||"");var bf=C.root?b.querySelector("."+C.root):null;var bt=C.text?b.querySelector("."+C.text):null;var bi=C.icon?b.querySelector("."+C.icon):null;if(bt){bt.textContent=lbl;if(bi&&sym)bi.textContent=sym;if(bf&&bf.hasAttribute("title"))bf.setAttribute("title",lbl);}else{b.textContent=lbl;}}function init(){var btns=document.querySelectorAll("[data-order-toggle]");for(var i=0;i<btns.length;i++){(function(b){var target=b.dataset.target||"";var s=target?document.getElementById(target):null;if(!s)return;var saved="";try{saved=localStorage.getItem(K+target)||"";}catch(e){}if(saved==="oldest"||saved==="newest"){apply(b,s,saved);}b.addEventListener("click",function(){var next=s.getAttribute("data-order")==="oldest"?"newest":"oldest";apply(b,s,next);try{localStorage.setItem(K+target,next);}catch(e){}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);});})(btns[i]);}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+(function(){function enhanceOptics(){[].slice.call(document.querySelectorAll('.content-wrapper > section > h2[data-verse-heading="1"]')).forEach(function(h){if(h.dataset.puncted)return;var tx=h.textContent||'';if(tx.slice(-1)===':'){h.setAttribute('aria-label',tx);h.dataset.puncted='1';var a=h.querySelector('a');var s2=document.createElement('span');s2.className='heading-punct';s2.setAttribute('aria-hidden','true');s2.textContent=':';if(a){var atx=a.textContent||'';if(atx.slice(-1)===':')a.textContent=atx.slice(0,-1);a.classList.add('heading-text');h.textContent='';h.appendChild(a);h.appendChild(s2);}else{var s1=document.createElement('span');s1.className='heading-text';s1.setAttribute('aria-hidden','true');s1.textContent=tx.slice(0,-1);h.textContent='';h.appendChild(s1);h.appendChild(s2);}}});}function rand(){return (window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(new Uint32Array(1))[0]/4294967296:Math.random();}function edgeShape(cutExpr,kind,side){var ax=kind==='diag'?(side>0?'100%':'0%'):((side>0?58+Math.round(rand()*26):16+Math.round(rand()*26))+'%');if(kind==='concave'){return {yl:'0px',ax:ax,ym:cutExpr,yr:'0px'};}return {yl:cutExpr,ax:ax,ym:'0px',yr:cutExpr};}function randomizeBands(){[].slice.call(document.querySelectorAll('[data-band-list="1"] > [data-band="even"]')).forEach(function(ev){['--band-cut-top','--band-cut-bot','--t-yl','--t-ax','--t-ym','--t-yr','--b-yl','--b-ax','--b-ym','--b-yr'].forEach(function(k){ev.style.removeProperty(k);});});var bands=[].slice.call(document.querySelectorAll('[data-band-list="1"] > [data-band="odd"]:not([hidden]), .content-wrapper > section[data-band="odd"]:not([hidden])'));if(!bands.length)return;var kinds=['convex','diag','concave'];var prevSide=rand()<0.5?1:-1;bands.forEach(function(sec,idx){var fTop=(0.75+rand()*0.40).toFixed(2),fBot=(0.75+rand()*0.40).toFixed(2);var sharpTop=(idx%2===0)^(rand()<0.35);var cTop='calc(var('+(sharpTop?'--band-cut-lg':'--band-cut-sm')+') * '+fTop+')';var cBot='calc(var('+(sharpTop?'--band-cut-sm':'--band-cut-lg')+') * '+fBot+')';var kTop=kinds[Math.floor(rand()*kinds.length)];var kBot=kinds[Math.floor(rand()*kinds.length)];if(kTop===kBot&&kTop==='concave')kBot='diag';var sTop=prevSide,sBot=-prevSide;prevSide=-prevSide;var t=edgeShape(cTop,kTop,sTop),b=edgeShape(cBot,kBot,sBot);sec.style.setProperty('--band-cut-top',cTop);sec.style.setProperty('--band-cut-bot',cBot);sec.style.setProperty('--t-yl',t.yl);sec.style.setProperty('--t-ax',t.ax);sec.style.setProperty('--t-ym',t.ym);sec.style.setProperty('--t-yr',t.yr);sec.style.setProperty('--b-yl',b.yl);sec.style.setProperty('--b-ax',b.ax);sec.style.setProperty('--b-ym',b.ym);sec.style.setProperty('--b-yr',b.yr);});}window.__delaRandomizeBands=randomizeBands;function resetAll(els){els.forEach(function(e){e.style.minWidth='';e.style.marginLeft='';e.style.marginRight='';e.style.removeProperty('--heading-w');});}function measureHeadingWidths(els){els.forEach(function(e){var sec=e.closest('section');var h=sec?sec.querySelector('[data-verse-heading="1"]'):null;if(h&&h.nextElementSibling===e){var target=h.querySelector('.heading-text')||h;var hw=target.getBoundingClientRect().width;if(hw>0)e.style.setProperty('--heading-w',hw.toFixed(2)+'px');}});}function clusterSpec(slice,tol){if(slice.length===1){var s=slice[0];if(s.full||s.w<=0)return {ok:true,vx:null,err:0};if(s.anchorVx!==null&&s.anchorVx>=s.innerLeft-1&&s.anchorVx+s.w<=s.innerRight+1)return {ok:true,vx:s.anchorVx,err:0};return {ok:true,vx:s.centerVx,err:0};}var wMin=Infinity,wMax=0,minX=Infinity,maxX=-Infinity,limL=-Infinity,limR=Infinity,anchors=[];for(var i=0;i<slice.length;i++){var it=slice[i];if(it.full||it.w<=0)return {ok:false};if(it.w<wMin)wMin=it.w;if(it.w>wMax)wMax=it.w;if(it.centerVx<minX)minX=it.centerVx;if(it.centerVx>maxX)maxX=it.centerVx;if(it.innerLeft>limL)limL=it.innerLeft;if(it.innerRight-it.w<limR)limR=it.innerRight-it.w;if(it.anchorVx!==null){anchors.push(it.anchorVx);if(it.anchorW<wMin)wMin=it.anchorW;if(it.anchorW>wMax)wMax=it.anchorW;}}if(wMax<=0||(wMax-wMin)/wMax>tol)return {ok:false};if(limL>limR+1)return {ok:false};var vx=anchors.length?(anchors.reduce(function(a,b){return a+b;},0)/anchors.length):((minX+maxX)/2);vx=Math.max(limL,Math.min(limR,vx));var maxDev=0,err=0;for(var j=0;j<slice.length;j++){var d=Math.abs(vx-slice[j].centerVx);if(d>maxDev)maxDev=d;err+=d*d;}if(maxDev>(tol/2)*wMax+1)return {ok:false};return {ok:true,vx:vx,err:err};}function optimalPartition(items,tol){var n=items.length,dp=[{k:0,err:0,parts:[]}];for(var i=1;i<=n;i++){var best=null;for(var j=0;j<i;j++){var prev=dp[j],sp=clusterSpec(items.slice(j,i),tol);if(!sp.ok)continue;var cand={k:prev.k+1,err:prev.err+sp.err,parts:prev.parts.concat([{from:j,to:i,vx:sp.vx}])};if(!best||cand.k<best.k||(cand.k===best.k&&cand.err<best.err))best=cand;}dp.push(best);}return dp[n]?dp[n].parts:[];}function cluster(){var els=[].slice.call(document.querySelectorAll('[data-verse-block="1"]'));resetAll(els);var tol=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--verse-cluster-tolerance'))||0.30;var items=els.map(function(e){var r=e.getBoundingClientRect();var p=e.parentElement,pr=p?p.getBoundingClientRect():r;var pcs=p?getComputedStyle(p):null;var padL=pcs?parseFloat(pcs.paddingLeft)||0:0,padR=pcs?parseFloat(pcs.paddingRight)||0:0;var innerLeft=pr.left+padL,innerRight=pr.right-padR,innerW=Math.max(0,innerRight-innerLeft);var sec=e.closest('section'),h=sec?sec.querySelector('[data-verse-heading="1"]'):null;var directAfter=Boolean(h&&h.nextElementSibling===e);var anchorVx=null,anchorW=0;if(directAfter&&r.width<innerW*0.96){var target=h.querySelector('.heading-text')||h,hr=target.getBoundingClientRect();if(hr.width>0&&Math.abs(r.width-hr.width)/Math.max(r.width,hr.width)<=tol){anchorVx=hr.left;anchorW=hr.width;}}return {el:e,w:r.width,innerLeft:innerLeft,innerRight:innerRight,full:r.width>=innerW*0.96,centerVx:innerLeft+(innerW-r.width)/2,anchorVx:anchorVx,anchorW:anchorW};});optimalPartition(items,tol).forEach(function(part){if(part.vx===null)return;for(var idx=part.from;idx<part.to;idx++){var it=items[idx],off=Math.max(0,part.vx-it.innerLeft);it.el.style.marginLeft=off.toFixed(2)+'px';it.el.style.marginRight='auto';}});measureHeadingWidths(els);}function boot(){if(document.querySelector('[data-verse-block="1"]'))document.documentElement.setAttribute('data-align','center');enhanceOptics();randomizeBands();cluster();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cluster);var t=0;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(cluster,80);});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();})();
+</script><script>
+(function(){
+  function boot(){
+  var sec = document.querySelector('.journal');
+  if (!sec) return;
+  var posts = Array.prototype.slice.call(sec.querySelectorAll('.post'));
+  var expPosts = posts.filter(function(p){ return p.getAttribute('data-expandable') === '1'; });
+  var tagBtns = Array.prototype.slice.call(sec.querySelectorAll('[data-journal-tag]'));
+  var expandBtns = Array.prototype.slice.call(sec.querySelectorAll('[data-journal-expand-all]'));
+  function reband(){
+    var vis = posts.filter(function(p){ return !p.hidden; });
+    if (sec.getAttribute('data-order') === 'oldest') vis = vis.slice().reverse();
+    vis.forEach(function(p, i){ p.setAttribute('data-band', i % 2 === 0 ? 'odd' : 'even'); });
+    if (window.__delaRandomizeBands) window.__delaRandomizeBands();
+  }
+  function setPostExpanded(p, on){
+    if (p.getAttribute('data-expandable') !== '1') return;
+    p.setAttribute('data-expanded', on ? '1' : '0');
+    var body = p.querySelector('.post-body');
+    var col = p.querySelector('.post-collapsed');
+    if (body) body.hidden = !on;
+    if (col) col.hidden = !!on;
+    var toggles = p.querySelectorAll('.post-toggle');
+    for (var i = 0; i < toggles.length; i++) {
+      toggles[i].setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+  }
+  function syncExpandAllBtns(){
+    var visExp = expPosts.filter(function(p){ return !p.hidden; });
+    var allOpen = visExp.length > 0 && visExp.every(function(p){ return p.getAttribute('data-expanded') === '1'; });
+    expandBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+      var lbl = allOpen ? (b.dataset.labelOn || '') : (b.dataset.labelOff || '');
+      if (lbl) { b.setAttribute('aria-label', lbl); b.setAttribute('title', lbl); }
+    });
+  }
+  function applyTag(tag){
+    tagBtns.forEach(function(b){
+      var on = (b.getAttribute('data-journal-tag') || '') === tag;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    posts.forEach(function(p){
+      if (!tag) { p.hidden = false; return; }
+      var raw = p.getAttribute('data-tags') || '';
+      var list = raw ? raw.split('|') : [];
+      p.hidden = list.indexOf(tag) === -1;
+    });
+    reband();
+    syncExpandAllBtns();
+  }
+  tagBtns.forEach(function(b){
+    b.addEventListener('click', function(){ applyTag(b.getAttribute('data-journal-tag') || ''); });
+  });
+  expandBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var visExp = expPosts.filter(function(p){ return !p.hidden; });
+      var allOpen = visExp.length > 0 && visExp.every(function(p){ return p.getAttribute('data-expanded') === '1'; });
+      var target = !allOpen;
+      visExp.forEach(function(p){ setPostExpanded(p, target); });
+      syncExpandAllBtns();
+    });
+  });
+  expPosts.forEach(function(p){
+    var toggles = p.querySelectorAll('.post-toggle');
+    for (var i = 0; i < toggles.length; i++) {
+      toggles[i].addEventListener('click', function(ev){
+        ev.preventDefault();
+        var next = p.getAttribute('data-expanded') !== '1';
+        setPostExpanded(p, next);
+        syncExpandAllBtns();
+        if (next && p.id && window.history && window.history.replaceState) {
+          try { window.history.replaceState(null, '', '#' + p.id); } catch(e){}
+        }
+      });
+    }
+  });
+  function openFromHash(){
+    var raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw) return;
+    var slug = decodeURIComponent(raw);
+    var target = posts.find(function(p){ return p.id === slug; });
+    if (!target) return;
+    if (target.hidden) applyTag('');
+    expPosts.forEach(function(p){ setPostExpanded(p, p === target); });
+    syncExpandAllBtns();
+    setTimeout(function(){ try { target.scrollIntoView({block: 'start'}); } catch(e){} }, 0);
+  }
+  var ob = document.querySelector('[data-order-toggle]');
+  if (ob) ob.addEventListener('click', function(){ setTimeout(reband, 0); });
+  window.addEventListener('hashchange', openFromHash);
+  reband();
+  openFromHash();
+  syncExpandAllBtns();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
 </script>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
-<nav class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
+<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
 <button aria-label="Тема: авто (по солнцу) — переключить" class="theme-toggle" data-theme-toggle="" type="button">◐</button><script>(function(){var STATES=["auto", "day", "night"],GLYPHS={"auto": "◐", "day": "☀", "night": "☾"},LABELS={"auto": "Тема: авто (по солнцу)", "day": "Тема: дневная", "night": "Тема: ночная"},STORAGE_KEY="theme.v1",MODE_VALUES=["day", "night"],SUFFIX=" — переключить",CYCLE=["day", "night"],MODE_ATTR="data-theme";var btn=document.querySelector("[data-theme-toggle]");if(!btn)return;function current(){var s=null;try{s=localStorage.getItem(STORAGE_KEY);}catch(e){}return (MODE_VALUES.indexOf(s)!==-1)?s:STATES[0];}function paint(st){btn.textContent=GLYPHS[st]||GLYPHS[STATES[0]];btn.setAttribute("aria-label",(LABELS[st]||LABELS[STATES[0]])+SUFFIX);}paint(current());function rendered(){var a=null;try{a=document.documentElement.getAttribute(MODE_ATTR);}catch(e){}return (CYCLE.indexOf(a)!==-1)?a:null;}btn.addEventListener("click",function(){var seen=rendered();var i=CYCLE.indexOf(seen);var next=CYCLE[(i+1)%CYCLE.length];try{localStorage.setItem(STORAGE_KEY,next);}catch(e){}if(window.__applyTheme)window.__applyTheme();paint(next);});})();</script>
 <main id="main" role="main">
 <article class="article-wrapper">
-<section aria-labelledby="journal-heading" class="board journal" id="journal">
+<section aria-labelledby="journal-heading" class="board journal" data-band-list="1" id="journal">
 <header class="head">
-<h1 data-case="upper" id="journal-heading">Journal</h1>
-<nav class="tabs" data-bf-scope="row"> <button aria-pressed="false" class="order-toggle" data-label-off="Сначала старое" data-label-on="Сначала новое" data-order-toggle="1" data-symbol-off="⬆️" data-symbol-on="⬇️" data-target="journal" type="button"><span class="bf" data-bf-w="7"><span class="bf-t">Сначала старое</span><span aria-hidden="true" class="bf-i">⬆️</span></span></button></nav>
+<h2 data-case="upper" id="journal-heading">Журнал</h2>
+<nav class="tabs journal-controls" data-bf-scope="row"> <button aria-label="Сначала старое" aria-pressed="false" class="order-toggle" data-label-off="Сначала старое" data-label-on="Сначала новое" data-order-toggle="1" data-picto-switch="1" data-svg-toggle="1" data-symbol-off="⬆️" data-symbol-on="⬇️" data-target="journal" title="Сначала старое" type="button"><span aria-hidden="true" class="ps-seg ps-off"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 18" width="20"><path d="M4.5 3v11M2 11.5L4.5 14l2.5-2.5"></path><path d="M10 4h8M10 9h5.5M10 14h3"></path></svg></span><span aria-hidden="true" class="ps-seg ps-on"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 18" width="20"><path d="M4.5 15V4M2 6.5L4.5 4 7 6.5"></path><path d="M10 4h3M10 9h5.5M10 14h8"></path></svg></span></button></nav>
 </header>
-<article class="post" id="marie-claire-maison-2026-09">
-<h2 data-case="plain"><a aria-label="Постоянная ссылка" class="permalink" href="#marie-claire-maison-2026-09">§</a> <a href="http://mcmaison.ru/how-to-trends/chto-stalo-trendom-a-chto-ostalos-na-stendakh-maison-and-objet-spustya-vosem-mesyacev">Что стало трендом, а что осталось на стендах Maison&amp;Objet спустя восемь месяцев — Marie Claire Maison</a></h2>
-<p class="post-when">25 сентября 2026</p>
+<article class="post" data-band="odd" id="pegasus-verdon-gorge">
+<h3 data-case="upper" data-role="work-title"><a href="/journal/#pegasus-verdon-gorge">Пегас Вердонского ущелья</a></h3>
+<p class="post-when">3 сентября 2026</p>
+<p class="also-published as-is"><span class="also-label">Также размещено в</span><br/><a href="https://www.instagram.com/p/Dcz3MwtF3OI/" rel="noopener noreferrer" target="_blank">Instagram</a></p>
 </article>
-<article class="post" id="maison-objet-2026-january">
-<h2 data-case="plain"><a aria-label="Постоянная ссылка" class="permalink" href="#maison-objet-2026-january">§</a> <a href="/maison-objet-2026-january/">Рассказ-показ: «Тренды Maison&amp;Objet 2026»</a></h2>
+<article class="post" data-band="even" id="maison-objet-2026-january">
+<h3 data-case="upper" data-role="work-title"><a href="/maison-objet-2026-january/">Рассказ-Показ: «Тренды Maison&amp;Objet 2026»</a></h3>
 <p class="post-when">14 августа 2026</p>
 </article>
-<article class="post" id="2026-stream-conspectus">
-<h2 data-case="plain"><a aria-label="Постоянная ссылка" class="permalink" href="#2026-stream-conspectus">§</a> <a href="/2026-stream-conspectus/">Конспект некоторых фрагментов прямого эфира</a></h2>
+<article class="post" data-band="odd" id="2026-stream-conspectus">
+<h3 data-case="upper" data-role="work-title"><a href="/2026-stream-conspectus/">Конспект некоторых фрагментов прямого эфира</a></h3>
 <p class="post-when">10 июля 2026</p>
+</article>
+<article class="post" data-band="even" id="aalto-maison-louis-carre">
+<h3 data-case="upper" data-role="work-title"><a href="/journal/#aalto-maison-louis-carre">Алвар Аалто: вилла Maison Louis Carré</a></h3>
+<p class="post-when">6 июля 2026</p>
+<p class="also-published as-is"><span class="also-label">Также размещено в</span><br/><span class="also-channel">Instagram</span> (<a href="https://www.instagram.com/p/DZwO9q8Cod2/" rel="noopener noreferrer" target="_blank">светильник столовой</a> <span aria-hidden="true" class="also-sep">·</span> <a href="https://www.instagram.com/p/DaFGJYWMauA/" rel="noopener noreferrer" target="_blank">гнутая древесина</a> <span aria-hidden="true" class="also-sep">·</span> <a href="https://www.instagram.com/p/DacOlwbDaOm/" rel="noopener noreferrer" target="_blank">вилла и рельеф</a>)</p>
+</article>
+<article class="post" data-band="odd" id="eileen-gray-mad-prototypes">
+<h3 data-case="upper" data-role="work-title"><a href="/journal/#eileen-gray-mad-prototypes">Эйлин Грей: прототипы на выставке «100 лет ар-деко» в MAD</a></h3>
+<p class="post-when">14 декабря 2025</p>
+<p class="also-published as-is"><span class="also-label">Также размещено в</span><br/><span class="also-channel">Instagram</span> (<a href="https://www.instagram.com/p/DRXLgjjjJXL/" rel="noopener noreferrer" target="_blank">Coiffeuse E-1027</a> <span aria-hidden="true" class="also-sep">·</span> <a href="https://www.instagram.com/p/DSPgR57Dciz/" rel="noopener noreferrer" target="_blank">Petite Coiffeuse</a>)</p>
 </article>
 </section>
 </article>
@@ -373,8 +208,8 @@
 <footer>
 <div class="footer-content" style="--natural-w:1024px;--natural-r:1">
 <a aria-label="Instagram" class="social-icon" href="https://instagram.com/olga_rozet"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg></a>
-<img alt="Ольга Розет" class="footer-portrait day" decoding="async" height="1024" loading="lazy" src="/olga_footer.webp" width="1024"/>
-<img alt="Ольга Розет" class="footer-portrait night" decoding="async" height="1024" loading="lazy" src="/olga_footer_night.webp" width="1024"/>
+<img alt="Ольга Розет" class="footer-portrait day" decoding="sync" fetchpriority="high" height="1024" loading="eager" src="/olga_footer.webp" width="1024"/>
+<img alt="Ольга Розет" class="footer-portrait night" decoding="sync" height="1024" loading="eager" src="/olga_footer_night.webp" width="1024"/>
 <a aria-label="Telegram" class="social-icon" href="https://t.me/olga_rozet"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a>
 </div>
 <a aria-label="Наверх" class="scroll-top" data-action="scroll-top" href="#" title="Наверх">
@@ -401,7 +236,7 @@ document.addEventListener('click', (ev) => {
 });
 observer.observe(footer);
 </script>
-<link href="/media.css" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js"></script>
+<link href="/media.css?v=744681fc8d" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js?v=4c77ad0234"></script>
 <script>
 (function(){
   function _applyWindows(){

@@ -8,7 +8,11 @@
 <title>Ольга Розет — Карт|инки на карт|оне</title>
 <meta content="Карт|инки на карт|оне — Искусство, Ольга Розет" name="description"/>
 <link href="https://olgarozet.ru/art/cardboards/" rel="canonical"/>
-<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Journal" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/feed.xml" rel="alternate" title="Ольга Розет" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Ольга Розет — Журнал" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/action/feed.xml" rel="alternate" title="Ольга Розет — Действие" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/travels/feed.xml" rel="alternate" title="Ольга Розет — Дизайн-Путешествия" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/walks/feed.xml" rel="alternate" title="Ольга Розет — Прогулки" type="application/rss+xml"/>
 <meta content="website" property="og:type"/>
 <meta content="Ольга Розет — Карт|инки на карт|оне" property="og:title"/>
 <meta content="Карт|инки на карт|оне — Искусство, Ольга Розет" property="og:description"/>
@@ -27,7 +31,7 @@
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-700-normal.woff2" rel="preload" type="font/woff2"/>
 <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
-<meta content="#111111" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="#000000" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <script>
 (function(){
   var MODE_ATTR="data-theme", MODE_VALUES=["day", "night"], STORAGE_KEY="theme.v1";
@@ -58,22 +62,41 @@
   setInterval(window.__applyTheme, 300000);
 })();
 </script>
-<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=fa6ddfac71"); @import url("/styles.css?v=a40f4b9488");</style>
+<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=20ef616c2e"); @import url("/styles.css?v=756a6d1636");</style>
+<script>
+(function(){var C={"root": "bf", "text": "bf-t", "icon": "bf-i"},K="order:";function apply(b,s,order){var oldest=order==="oldest";s.setAttribute("data-order",oldest?"oldest":"newest");b.setAttribute("aria-pressed",oldest?"true":"false");var lbl=oldest?(b.dataset.labelOn||""):(b.dataset.labelOff||"");if(b.dataset.svgToggle==="1"){if(lbl){b.setAttribute("aria-label",lbl);b.setAttribute("title",lbl);}return;}var sym=oldest?(b.dataset.symbolOn||""):(b.dataset.symbolOff||"");var bf=C.root?b.querySelector("."+C.root):null;var bt=C.text?b.querySelector("."+C.text):null;var bi=C.icon?b.querySelector("."+C.icon):null;if(bt){bt.textContent=lbl;if(bi&&sym)bi.textContent=sym;if(bf&&bf.hasAttribute("title"))bf.setAttribute("title",lbl);}else{b.textContent=lbl;}}function init(){var btns=document.querySelectorAll("[data-order-toggle]");for(var i=0;i<btns.length;i++){(function(b){var target=b.dataset.target||"";var s=target?document.getElementById(target):null;if(!s)return;var saved="";try{saved=localStorage.getItem(K+target)||"";}catch(e){}if(saved==="oldest"||saved==="newest"){apply(b,s,saved);}b.addEventListener("click",function(){var next=s.getAttribute("data-order")==="oldest"?"newest":"oldest";apply(b,s,next);try{localStorage.setItem(K+target,next);}catch(e){}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);});})(btns[i]);}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
-<nav class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
+<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a><a href="../">← Искусство</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
 <button aria-label="Тема: авто (по солнцу) — переключить" class="theme-toggle" data-theme-toggle="" type="button">◐</button><script>(function(){var STATES=["auto", "day", "night"],GLYPHS={"auto": "◐", "day": "☀", "night": "☾"},LABELS={"auto": "Тема: авто (по солнцу)", "day": "Тема: дневная", "night": "Тема: ночная"},STORAGE_KEY="theme.v1",MODE_VALUES=["day", "night"],SUFFIX=" — переключить",CYCLE=["day", "night"],MODE_ATTR="data-theme";var btn=document.querySelector("[data-theme-toggle]");if(!btn)return;function current(){var s=null;try{s=localStorage.getItem(STORAGE_KEY);}catch(e){}return (MODE_VALUES.indexOf(s)!==-1)?s:STATES[0];}function paint(st){btn.textContent=GLYPHS[st]||GLYPHS[STATES[0]];btn.setAttribute("aria-label",(LABELS[st]||LABELS[STATES[0]])+SUFFIX);}paint(current());function rendered(){var a=null;try{a=document.documentElement.getAttribute(MODE_ATTR);}catch(e){}return (CYCLE.indexOf(a)!==-1)?a:null;}btn.addEventListener("click",function(){var seen=rendered();var i=CYCLE.indexOf(seen);var next=CYCLE[(i+1)%CYCLE.length];try{localStorage.setItem(STORAGE_KEY,next);}catch(e){}if(window.__applyTheme)window.__applyTheme();paint(next);});})();</script>
 <main id="main" role="main">
 <div class="progress-bar" id="progress"></div>
-<nav class="art-series"><a href="../">Искусство</a> <b>Карт|инки на карт|оне</b></nav>
-<main class="gallery">
-<div class="artwork"><img alt="Наш Монгол" loading="lazy" src="/art/img/7de7a040e91e-ca372962.jpg"/></div>
-<div class="artwork"><img alt="Бузина" loading="lazy" src="/art/img/ef9993fa114d-ca372962.jpg"/></div>
-<div class="artwork"><img alt="Ящерицы и шишки" loading="lazy" src="/art/img/47bf6bf5054e-ca372962.jpg"/></div>
+<section aria-labelledby="art-series-heading" class="board art-series-board" id="art-series">
+<header class="head art-series-head">
+<div class="art-series-head-inner">
+<h2 data-case="upper" id="art-series-heading">Карт|инки на карт|оне</h2>
+<div class="art-series-intro"><p>Снова получив мебель,<br/>упакованную в картон,</p><p>подумала:<br/>хорошо бы как-нибудь интересно утилизировать…<br/>—<br/>превратить в изозаметки.</p><p>Здесь меня вдохновляет разное,<br/>и всё про доступность-простоту:</p><p>повторное использование<br/>промышленной тары —</p><p>устойчивое потребление<br/>на практике —<br/>тема, очень близкая<br/>моему мировоззрению;</p><p>простые материалы;</p><p>объекты из ближнего<br/>радиуса наблюдения;</p><p>механические дефекты<br/>и рельеф картона<br/>оставлены как есть —<br/>это обогащает графику;</p><p>композиционная свобода,<br/>которая рождается<br/>прямо на картонке, —</p><p>и, наконец,<br/>свобода решения:<br/>иногда стоит вернуться позже,<br/>иногда — оставить</p></div>
+<p class="also-published as-is"><span class="also-label">Также размещено в</span><br/><a href="https://www.instagram.com/p/DdCm-zfCaGE/" rel="noopener noreferrer" target="_blank">Instagram</a></p>
+<nav class="tabs" data-bf-scope="row"> <button aria-label="Сначала старое" aria-pressed="false" class="order-toggle" data-label-off="Сначала старое" data-label-on="Сначала новое" data-order-toggle="1" data-picto-switch="1" data-svg-toggle="1" data-symbol-off="⬆️" data-symbol-on="⬇️" data-target="art-series" title="Сначала старое" type="button"><span aria-hidden="true" class="ps-seg ps-off"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 18" width="20"><path d="M4.5 3v11M2 11.5L4.5 14l2.5-2.5"></path><path d="M10 4h8M10 9h5.5M10 14h3"></path></svg></span><span aria-hidden="true" class="ps-seg ps-on"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 18" width="20"><path d="M4.5 15V4M2 6.5L4.5 4 7 6.5"></path><path d="M10 4h3M10 9h5.5M10 14h8"></path></svg></span></button></nav>
+</div>
+</header>
+<figure class="artwork artwork-captioned">
+<img alt="Наш Монгол" loading="lazy" src="/art/img/7de7a040e91e-ca372962.jpg"/>
+<figcaption class="artwork-caption"><p><span data-case="glyphs">НАШ МОНГОЛ</span></p><p>гофра,<br/>графит,<br/>цветные карандаши,<br/>немного темперы</p><p>70×75 см</p><p>2026</p></figcaption>
+</figure>
+<figure class="artwork artwork-captioned">
+<img alt="Бузина" loading="lazy" src="/art/img/ef9993fa114d-ca372962.jpg"/>
+<figcaption class="artwork-caption"><p><abbr>БУЗИНА</abbr></p><p>гофра,<br/>графит,<br/>цветные карандаши,<br/>немного темперы</p><p>43×42 см</p><p>2025</p></figcaption>
+</figure>
+<figure class="artwork artwork-captioned">
+<img alt="Ящерицы и шишки" loading="lazy" src="/art/img/47bf6bf5054e-ca372962.jpg"/>
+<figcaption class="artwork-caption"><p><abbr>ЯЩЕРИЦЫ</abbr> И <abbr>ШИШКИ</abbr></p><p>гофра,<br/>графит,<br/>цветные карандаши,<br/>немного темперы</p><p>70×59 см</p><p>2025</p></figcaption>
+</figure>
+</section>
 </main>
-</main>
-<link href="/media.css" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js"></script>
+<link href="/media.css?v=744681fc8d" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js?v=4c77ad0234"></script>
 <script>
 (function(){
   function _applyWindows(){

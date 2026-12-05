@@ -8,7 +8,11 @@
 <title>Ольга Розет — Прогулки · Скоро</title>
 <meta content="Прогулки · Скоро — Ольга Розет" name="description"/>
 <link href="https://olgarozet.ru/walks/soon/" rel="canonical"/>
-<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Journal" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/feed.xml" rel="alternate" title="Ольга Розет" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Ольга Розет — Журнал" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/action/feed.xml" rel="alternate" title="Ольга Розет — Действие" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/travels/feed.xml" rel="alternate" title="Ольга Розет — Дизайн-Путешествия" type="application/rss+xml"/>
+<link href="https://olgarozet.ru/walks/feed.xml" rel="alternate" title="Ольга Розет — Прогулки" type="application/rss+xml"/>
 <meta content="website" property="og:type"/>
 <meta content="Ольга Розет — Прогулки · Скоро" property="og:title"/>
 <meta content="Прогулки · Скоро — Ольга Розет" property="og:description"/>
@@ -27,7 +31,7 @@
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fonts/inter-cyrillic-700-normal.woff2" rel="preload" type="font/woff2"/>
 <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
-<meta content="#111111" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="#000000" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <script>
 (function(){
   var MODE_ATTR="data-theme", MODE_VALUES=["day", "night"], STORAGE_KEY="theme.v1";
@@ -58,7 +62,8 @@
   setInterval(window.__applyTheme, 300000);
 })();
 </script>
-<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=fa6ddfac71"); @import url("/styles.css?v=a40f4b9488");</style>
+<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=20ef616c2e"); @import url("/styles.css?v=756a6d1636");</style>
+<link as="image" fetchpriority="high" href="/olga_footer.webp" rel="preload"/>
 <style>
   [data-bf-mode="text"] [data-bf-probe], [data-bf-mode="text"][data-bf-probe], .bf, .bf * { overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important; }
   .bf { position: relative; display: inline; }
@@ -88,16 +93,48 @@
   const autoTitled = new WeakSet();
   let measureCtx = null;
   let sharedRange = null;
+  let activeVisCache = null;
+  let activeDisplayCache = null;
+  function displayOf(el) {
+    if (activeDisplayCache) {
+      const hit = activeDisplayCache.get(el);
+      if (hit !== undefined) return hit;
+    }
+    const d = getComputedStyle(el).display;
+    if (activeDisplayCache) activeDisplayCache.set(el, d);
+    return d;
+  }
   function isVis(el) {
-    if (!el || !el.isConnected || el.offsetParent === null) return false;
-    if (el.closest('[hidden], [aria-hidden="true"]')) return false;
-    for (let cur = el.parentElement; cur; cur = cur.parentElement) {
-      if (cur.tagName === 'DETAILS' && !cur.open) {
-        const sum = cur.firstElementChild;
-        if (!sum || sum.tagName !== 'SUMMARY' || !sum.contains(el)) return false;
+    if (!el || !el.isConnected) return false;
+    if (activeVisCache) {
+      const hit = activeVisCache.get(el);
+      if (hit !== undefined) return hit;
+    }
+    for (let cur = el; cur && cur.tagName !== 'BODY' && cur.tagName !== 'HTML'; cur = cur.parentElement) {
+      if (activeVisCache) {
+        const cHit = activeVisCache.get(cur);
+        if (cHit === false) { activeVisCache.set(el, false); return false; }
+      }
+      if (cur.hidden || cur.getAttribute('aria-hidden') === 'true') {
+        if (activeVisCache) { activeVisCache.set(cur, false); activeVisCache.set(el, false); }
+        return false;
+      }
+      const p = cur.parentElement;
+      if (p && p.tagName === 'DETAILS' && !p.open) {
+        const sum = p.firstElementChild;
+        if (!sum || sum.tagName !== 'SUMMARY' || !sum.contains(cur)) {
+          if (activeVisCache) { activeVisCache.set(cur, false); activeVisCache.set(el, false); }
+          return false;
+        }
       }
     }
-    return true;
+    const ok = el.tagName === 'HTML' || el.tagName === 'BODY' || (
+      typeof el.checkVisibility === 'function'
+        ? el.checkVisibility({contentVisibilityAuto: true})
+        : el.offsetParent !== null
+    );
+    if (activeVisCache) activeVisCache.set(el, ok);
+    return ok;
   }
   function chPxOf(el) {
     const cs = getComputedStyle(el);
@@ -121,7 +158,7 @@
     return w;
   }
   function rawLineRects(el) {
-    if (getComputedStyle(el).display === 'inline') {
+    if (displayOf(el) === 'inline') {
       return Array.from(el.getClientRects()).filter(r => r.width > 0 && r.height > 0);
     }
     if (!sharedRange) sharedRange = document.createRange();
@@ -153,7 +190,7 @@
   }
   function boxHostOf(t, boundary) {
     let h = t.parentElement && t.parentElement.parentElement;
-    while (h && h !== boundary && getComputedStyle(h).display === 'inline') {
+    while (h && h !== boundary && displayOf(h) === 'inline') {
       h = h.parentElement;
     }
     return h;
@@ -250,14 +287,13 @@
   }
   function ensureTips(scope) {
     scope.querySelectorAll('.' + S.cls_root).forEach(bf => {
-      const host = bf.closest('[title]') || bf;
-      if (!host.getAttribute('title')) {
-        const t = bf.querySelector('.' + S.cls_text);
-        const full = ((t && t.textContent) || '').replace(/\s+/g, ' ').trim();
-        if (full) {
-          bf.setAttribute('title', full);
-          autoTitled.add(bf);
-        }
+      const host = bf.closest('[title], [data-r], [data-tip-text], [data-term]') || bf;
+      if (host !== bf || bf.getAttribute('title')) return;
+      const t = bf.querySelector('.' + S.cls_text);
+      const full = ((t && t.textContent) || '').replace(/\s+/g, ' ').trim();
+      if (full) {
+        bf.setAttribute('title', full);
+        autoTitled.add(bf);
       }
     });
   }
@@ -276,91 +312,194 @@
     return Array.from(s.querySelectorAll('[' + S.rank_attr + ']'))
       .filter(g => g.closest('[' + S.scope_attr + ']') === s && Number.isFinite(parseFloat(g.getAttribute(S.rank_attr))));
   }
-  function fitByGroups(s) {
-    // Pure order: ascending declared rank; each step is written THEN re-measured (the measurement
-    // is of the substituted layout, so this phase is sequential by its subject). First fit stops.
-    const groups = groupsOf(s);
-    const ranks = Array.from(new Set(groups.map(g => parseFloat(g.getAttribute(S.rank_attr))))).sort((a, b) => a - b);
-    const done = [];
-    for (const r of ranks) {
-      groups.filter(g => parseFloat(g.getAttribute(S.rank_attr)) === r).forEach(g => { g.setAttribute(S.mode_attr, S.ico); done.push(g); });
-      if (!needsIco(s)) {
-        done.forEach(ensureTips);
-        return true;
+  function collectScopes(root) {
+    const roots = Array.isArray(root) ? root : [root || document];
+    const seen = new Set();
+    const sel = '[' + S.scope_attr + ']';
+    for (const r of roots) {
+      if (!r) continue;
+      if (r.nodeType === 1 && r.matches && r.matches(sel) && isVis(r)) seen.add(r);
+      if (r.querySelectorAll) {
+        for (const s of r.querySelectorAll(sel)) {
+          if (isVis(s)) seen.add(s);
+        }
       }
     }
-    done.forEach(g => g.removeAttribute(S.mode_attr));
-    return false;
+    return Array.from(seen);
+  }
+  let didInitial = false;
+  const scopedRoots = new Set();
+  let scopedRaf = 0;
+  function scheduleScopedFit(r) {
+    if (!r) return;
+    scopedRoots.add(r);
+    if (!scopedRaf) {
+      scopedRaf = requestAnimationFrame(() => {
+        scopedRaf = 0;
+        const batch = Array.from(scopedRoots);
+        scopedRoots.clear();
+        evaluateBiform(batch);
+      });
+    }
   }
   function evaluateBiform(root) {
-    const doc = root || document;
-    const scopes = Array.from(doc.querySelectorAll('[' + S.scope_attr + ']')).filter(isVis);
-    if (!scopes.length) return;
-    scopes.forEach(s => {
-      s.setAttribute(S.mode_attr, S.txt);
-      groupsOf(s).forEach(g => { g.removeAttribute(S.mode_attr); clearAutoTips(g); });
-    });
-    const decisions = scopes.map(s => {
-      const isFlow = s.getAttribute(S.scope_attr) !== S.row;
-      const core = isFlow ? flowNeedsIcoCore(s) : rowNeedsIco(s);
-      const sq = isFlow && !core ? controlSqueezed(s) : false;
-      return {s, ico: core || sq, onlySqueezed: sq, wBefore: sq ? squeezedControlWidthSum(s) : 0};
-    });
-    decisions.forEach(({s, ico, onlySqueezed, wBefore}) => {
-      if (ico && !fitByGroups(s)) {
-        s.setAttribute(S.mode_attr, S.ico);
-        if (onlySqueezed && controlSqueezed(s) && squeezedControlWidthSum(s) <= wBefore + P.tolerance_px) {
-          s.removeAttribute(S.mode_attr);
-          clearAutoTips(s);
-        } else {
-          ensureTips(s);
-        }
-      } else if (!ico) {
-        s.removeAttribute(S.mode_attr);
-        clearAutoTips(s);
+    didInitial = true;
+    const isWholeDoc = !root || root === document || (Array.isArray(root) && root.includes(document));
+    if (isWholeDoc && scopedRaf) {
+      cancelAnimationFrame(scopedRaf);
+      scopedRaf = 0;
+      scopedRoots.clear();
+    } else if (scopedRoots.size && root) {
+      const rs = Array.isArray(root) ? root : [root];
+      for (const prev of Array.from(scopedRoots)) {
+        if (rs.some(x => x === prev || (x && x.contains && x.contains(prev)))) scopedRoots.delete(prev);
       }
-    });
+      if (!scopedRoots.size && scopedRaf) {
+        cancelAnimationFrame(scopedRaf);
+        scopedRaf = 0;
+      }
+    }
+    activeVisCache = new WeakMap();
+    activeDisplayCache = new WeakMap();
+    try {
+      const scopes = collectScopes(root);
+      if (!scopes.length) return;
+      const scopeGroups = new Map();
+      // Phase 1 (Write): reset only scopes/groups that need it (skip attribute writes on already-text non-probe scopes)
+      scopes.forEach(s => {
+        const gs = groupsOf(s);
+        scopeGroups.set(s, gs);
+        const hasProbe = s.hasAttribute(S.probe_attr) || Boolean(s.querySelector('[' + S.probe_attr + ']'));
+        if (hasProbe) {
+          if (s.getAttribute(S.mode_attr) !== S.txt) s.setAttribute(S.mode_attr, S.txt);
+        } else if (s.hasAttribute(S.mode_attr)) {
+          s.removeAttribute(S.mode_attr);
+        }
+        gs.forEach(g => {
+          if (g.hasAttribute(S.mode_attr)) g.removeAttribute(S.mode_attr);
+          clearAutoTips(g);
+        });
+      });
+      // Phase 2 (Read — 1 reflow): evaluate overflow/squeezing across all scopes
+      const decisions = scopes.map(s => {
+        const isFlow = s.getAttribute(S.scope_attr) !== S.row;
+        const core = isFlow ? flowNeedsIcoCore(s) : rowNeedsIco(s);
+        const sq = isFlow && !core ? controlSqueezed(s) : false;
+        return {s, ico: core || sq, onlySqueezed: sq, wBefore: sq ? squeezedControlWidthSum(s) : 0};
+      });
+      // Clear scopes that fit as text
+      const pending = [];
+      decisions.forEach(d => {
+        if (!d.ico) {
+          if (d.s.hasAttribute(S.mode_attr)) d.s.removeAttribute(S.mode_attr);
+          clearAutoTips(d.s);
+        } else {
+          pending.push(d);
+        }
+      });
+      if (!pending.length) return;
+      // Phase 3 (Batched rank stepping across ALL pending scopes: R reflows instead of N*R)
+      const rankState = pending.map(d => {
+        const gs = scopeGroups.get(d.s) || [];
+        const byRank = new Map();
+        gs.forEach(g => {
+          const r = parseFloat(g.getAttribute(S.rank_attr));
+          if (!byRank.has(r)) byRank.set(r, []);
+          byRank.get(r).push(g);
+        });
+        return {...d, byRank, done: [], resolved: false};
+      });
+      const allRanks = Array.from(new Set(rankState.flatMap(st => Array.from(st.byRank.keys())))).sort((a, b) => a - b);
+      for (const r of allRanks) {
+        const touched = [];
+        rankState.forEach(st => {
+          if (st.resolved) return;
+          const gs = st.byRank.get(r);
+          if (!gs || !gs.length) return;
+          gs.forEach(g => { g.setAttribute(S.mode_attr, S.ico); st.done.push(g); });
+          touched.push(st);
+        });
+        if (!touched.length) continue;
+        // One read pass for all scopes touched at rank r
+        touched.forEach(st => {
+          if (!needsIco(st.s)) {
+            st.resolved = true;
+            st.done.forEach(ensureTips);
+          }
+        });
+      }
+      // Fallback: unresolved scopes switch whole scope to ico in one batch
+      const wholeSqueezed = [];
+      rankState.forEach(st => {
+        if (st.resolved) return;
+        st.done.forEach(g => g.removeAttribute(S.mode_attr));
+        st.s.setAttribute(S.mode_attr, S.ico);
+        if (st.onlySqueezed) wholeSqueezed.push(st);
+        else ensureTips(st.s);
+      });
+      // One final read pass only if any scope was triggered solely by squeezed controls
+      if (wholeSqueezed.length) {
+        const revert = wholeSqueezed.filter(st => controlSqueezed(st.s) && squeezedControlWidthSum(st.s) <= st.wBefore + P.tolerance_px);
+        const keep = wholeSqueezed.filter(st => !revert.includes(st));
+        revert.forEach(st => { st.s.removeAttribute(S.mode_attr); clearAutoTips(st.s); });
+        keep.forEach(st => ensureTips(st.s));
+      }
+    } finally {
+      activeVisCache = null;
+      activeDisplayCache = null;
+    }
   }
   window["fitBiform"] = evaluateBiform;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => evaluateBiform(document));
-  else evaluateBiform(document);
+  const runInitial = () => requestAnimationFrame(() => { if (!didInitial) evaluateBiform(document); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runInitial);
+  else runInitial();
+  document.addEventListener('contentvisibilityautostatechange', e => {
+    if (e.skipped) return;
+    const t = e.target;
+    if (t && t.nodeType === 1) requestAnimationFrame(() => evaluateBiform(t));
+  }, true);
   let raf = 0;
+  let lastInnerW = window.innerWidth;
   window.addEventListener('resize', () => {
+    const curW = window.innerWidth;
+    if (Math.abs(curW - lastInnerW) < 1) return;
+    lastInnerW = curW;
     if (!raf) raf = requestAnimationFrame(() => { raf = 0; evaluateBiform(document); });
   }, {passive: true});
   document.addEventListener('toggle', e => {
-    if (e.target) {
-      const host = e.target.closest('[' + S.scope_attr + ']');
-      evaluateBiform(host ? host.parentElement || document : e.target);
-    }
+    const t = e.target;
+    if (window.__delaBulkToggled && window.__delaBulkToggled.has(t)) return;
+    if (!t || !t.closest) return;
+    const sel = '[' + S.scope_attr + ']';
+    const host = t.closest(sel);
+    if (!host && !(t.querySelector && t.querySelector(sel))) return;
+    scheduleScopedFit(host ? host.parentElement || document : t);
   }, true);
   document.addEventListener('change', e => {
     const host = e.target && e.target.closest && e.target.closest('[' + S.scope_attr + ']');
-    if (host) evaluateBiform(host.parentElement || document);
+    if (host) scheduleScopedFit(host.parentElement || document);
   }, true);
 })();
 </script>
 <script>
-(function(){var C={"root": "bf", "text": "bf-t", "icon": "bf-i"},K="order:";function apply(b,s,order){var oldest=order==="oldest";s.setAttribute("data-order",oldest?"oldest":"newest");b.setAttribute("aria-pressed",oldest?"true":"false");var lbl=oldest?(b.dataset.labelOn||""):(b.dataset.labelOff||"");var sym=oldest?(b.dataset.symbolOn||""):(b.dataset.symbolOff||"");var bf=C.root?b.querySelector("."+C.root):null;var bt=C.text?b.querySelector("."+C.text):null;var bi=C.icon?b.querySelector("."+C.icon):null;if(bt){bt.textContent=lbl;if(bi&&sym)bi.textContent=sym;if(bf&&bf.hasAttribute("title"))bf.setAttribute("title",lbl);}else{b.textContent=lbl;}}function init(){var btns=document.querySelectorAll("[data-order-toggle]");for(var i=0;i<btns.length;i++){(function(b){var target=b.dataset.target||"";var s=target?document.getElementById(target):null;if(!s)return;var saved="";try{saved=localStorage.getItem(K+target)||"";}catch(e){}if(saved==="oldest"||saved==="newest"){apply(b,s,saved);}b.addEventListener("click",function(){var next=s.getAttribute("data-order")==="oldest"?"newest":"oldest";apply(b,s,next);try{localStorage.setItem(K+target,next);}catch(e){}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);});})(btns[i]);}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+(function(){var C={"root": "bf", "text": "bf-t", "icon": "bf-i"},K="order:";function apply(b,s,order){var oldest=order==="oldest";s.setAttribute("data-order",oldest?"oldest":"newest");b.setAttribute("aria-pressed",oldest?"true":"false");var lbl=oldest?(b.dataset.labelOn||""):(b.dataset.labelOff||"");if(b.dataset.svgToggle==="1"){if(lbl){b.setAttribute("aria-label",lbl);b.setAttribute("title",lbl);}return;}var sym=oldest?(b.dataset.symbolOn||""):(b.dataset.symbolOff||"");var bf=C.root?b.querySelector("."+C.root):null;var bt=C.text?b.querySelector("."+C.text):null;var bi=C.icon?b.querySelector("."+C.icon):null;if(bt){bt.textContent=lbl;if(bi&&sym)bi.textContent=sym;if(bf&&bf.hasAttribute("title"))bf.setAttribute("title",lbl);}else{b.textContent=lbl;}}function init(){var btns=document.querySelectorAll("[data-order-toggle]");for(var i=0;i<btns.length;i++){(function(b){var target=b.dataset.target||"";var s=target?document.getElementById(target):null;if(!s)return;var saved="";try{saved=localStorage.getItem(K+target)||"";}catch(e){}if(saved==="oldest"||saved==="newest"){apply(b,s,saved);}b.addEventListener("click",function(){var next=s.getAttribute("data-order")==="oldest"?"newest":"oldest";apply(b,s,next);try{localStorage.setItem(K+target,next);}catch(e){}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);});})(btns[i]);}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
 </script>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
-<nav class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
+<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
 <button aria-label="Тема: авто (по солнцу) — переключить" class="theme-toggle" data-theme-toggle="" type="button">◐</button><script>(function(){var STATES=["auto", "day", "night"],GLYPHS={"auto": "◐", "day": "☀", "night": "☾"},LABELS={"auto": "Тема: авто (по солнцу)", "day": "Тема: дневная", "night": "Тема: ночная"},STORAGE_KEY="theme.v1",MODE_VALUES=["day", "night"],SUFFIX=" — переключить",CYCLE=["day", "night"],MODE_ATTR="data-theme";var btn=document.querySelector("[data-theme-toggle]");if(!btn)return;function current(){var s=null;try{s=localStorage.getItem(STORAGE_KEY);}catch(e){}return (MODE_VALUES.indexOf(s)!==-1)?s:STATES[0];}function paint(st){btn.textContent=GLYPHS[st]||GLYPHS[STATES[0]];btn.setAttribute("aria-label",(LABELS[st]||LABELS[STATES[0]])+SUFFIX);}paint(current());function rendered(){var a=null;try{a=document.documentElement.getAttribute(MODE_ATTR);}catch(e){}return (CYCLE.indexOf(a)!==-1)?a:null;}btn.addEventListener("click",function(){var seen=rendered();var i=CYCLE.indexOf(seen);var next=CYCLE[(i+1)%CYCLE.length];try{localStorage.setItem(STORAGE_KEY,next);}catch(e){}if(window.__applyTheme)window.__applyTheme();paint(next);});})();</script>
 <main id="main" role="main">
 <article class="article-wrapper">
 <section aria-labelledby="collection-heading" class="board collection" id="collection">
 <header class="head">
-<nav class="crumbs" data-bf-scope="row"><a href="../">Прогулки</a> <b>Скоро</b></nav>
-<h1 data-case="upper" id="collection-heading">Прогулки</h1>
-<nav class="tabs" data-bf-scope="row"><a class="tab" href="../done/"><span class="bf" data-bf-w="3"><span class="bf-t">Уже</span><span aria-hidden="true" class="bf-i">✅</span></span></a> <a aria-current="page" class="tab" href="../soon/"><span class="bf" data-bf-w="5"><span class="bf-t">Скоро</span><span aria-hidden="true" class="bf-i">⏳</span></span></a> <button aria-pressed="false" class="order-toggle" data-label-off="Сначала старое" data-label-on="Сначала новое" data-order-toggle="1" data-symbol-off="⬆️" data-symbol-on="⬇️" data-target="collection" type="button"><span class="bf" data-bf-w="7"><span class="bf-t">Сначала старое</span><span aria-hidden="true" class="bf-i">⬆️</span></span></button></nav>
+<nav class="crumbs" data-bf-scope="row"><a href="/walks/">Прогулки</a> <b>Скоро</b></nav>
+<h2 data-case="upper" id="collection-heading">Прогулки</h2>
+<nav class="tabs" data-bf-scope="row"><a class="tab" href="/walks/done/"><span class="bf" data-bf-w="3"><span class="bf-t">Уже</span><span aria-hidden="true" class="bf-i">✅</span></span></a> <a aria-current="page" class="tab" href="/walks/soon/"><span class="bf" data-bf-w="5"><span class="bf-t">Скоро</span><span aria-hidden="true" class="bf-i">⏳</span></span></a> <button aria-label="Сначала старое" aria-pressed="false" class="order-toggle" data-label-off="Сначала старое" data-label-on="Сначала новое" data-order-toggle="1" data-picto-switch="1" data-svg-toggle="1" data-symbol-off="⬆️" data-symbol-on="⬇️" data-target="collection" title="Сначала старое" type="button"><span aria-hidden="true" class="ps-seg ps-off"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 18" width="20"><path d="M4.5 3v11M2 11.5L4.5 14l2.5-2.5"></path><path d="M10 4h8M10 9h5.5M10 14h3"></path></svg></span><span aria-hidden="true" class="ps-seg ps-on"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 18" width="20"><path d="M4.5 15V4M2 6.5L4.5 4 7 6.5"></path><path d="M10 4h3M10 9h5.5M10 14h8"></path></svg></span></button></nav>
 </header>
 <article class="event ev-period">
-<p class="when proper-case">в Ноябре</p>
-<p class="type as-is">Прогулка —</p>
-<p class="concept caps seam-line">Конструктивизм:</p>
-<p class="concept caps seam-line">Подход и решения</p>
+<p class="when proper-case">в Декабре</p>
+<p class="concept caps">Зимняя прогулка</p>
 </article>
 </section>
 </article>
@@ -368,8 +507,8 @@
 <footer>
 <div class="footer-content" style="--natural-w:1024px;--natural-r:1">
 <a aria-label="Instagram" class="social-icon" href="https://instagram.com/olga_rozet"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg></a>
-<img alt="Ольга Розет" class="footer-portrait day" decoding="async" height="1024" loading="lazy" src="/olga_footer.webp" width="1024"/>
-<img alt="Ольга Розет" class="footer-portrait night" decoding="async" height="1024" loading="lazy" src="/olga_footer_night.webp" width="1024"/>
+<img alt="Ольга Розет" class="footer-portrait day" decoding="sync" fetchpriority="high" height="1024" loading="eager" src="/olga_footer.webp" width="1024"/>
+<img alt="Ольга Розет" class="footer-portrait night" decoding="sync" height="1024" loading="eager" src="/olga_footer_night.webp" width="1024"/>
 <a aria-label="Telegram" class="social-icon" href="https://t.me/olga_rozet"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a>
 </div>
 <a aria-label="Наверх" class="scroll-top" data-action="scroll-top" href="#" title="Наверх">
@@ -396,7 +535,7 @@ document.addEventListener('click', (ev) => {
 });
 observer.observe(footer);
 </script>
-<link href="/media.css" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js"></script>
+<link href="/media.css?v=744681fc8d" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js?v=4c77ad0234"></script>
 <script>
 (function(){
   function _applyWindows(){
