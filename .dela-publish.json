@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T07:14:41+00:00",
+ "at": "2026-12-06T22:29:14+00:00",
  "domain": [
   ".state/engage/olgarozet/slots.json",
   "config/code_dirs.txt",
@@ -516,6 +516,7 @@
   "knowledge/system/specifications/subsystem-ufs-workload-portability.md",
   "knowledge/system/specifications/subsystem-utterance-personalisation.md",
   "knowledge/system/specifications/subsystem-video-corrections.md",
+  "knowledge/system/specifications/subsystem-vigil-consultation.md",
   "knowledge/system/specifications/subsystem-vpn-cli.md",
   "knowledge/system/specifications/subsystem-vps-power.md",
   "knowledge/system/specifications/subsystem-web-ingest.md",
@@ -665,6 +666,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "b3ce10cfc6b93541188d6b61b4f2daf99ef0e7e5",
- "src_oid": "62cedbeaca6c6bdb"
+ "rev": "66b2783a7ae2538f5df941bf20a9c4f9a7e9b549",
+ "src_oid": "6d9377288e7b39e4"
 }
