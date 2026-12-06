@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T06:02:00+00:00",
+ "at": "2026-12-06T07:00:16+00:00",
  "domain": [
   ".state/engage/olgarozet/slots.json",
   "config/code_dirs.txt",
@@ -335,6 +335,7 @@
   "knowledge/system/specifications/reader.md",
   "knowledge/system/specifications/realizer-derivation.md",
   "knowledge/system/specifications/recognition.md",
+  "knowledge/system/specifications/reconcile-base.md",
   "knowledge/system/specifications/record-grammar.md",
   "knowledge/system/specifications/region-dual-posture.md",
   "knowledge/system/specifications/relevant-surface.md",
@@ -516,6 +517,7 @@
   "knowledge/system/specifications/subsystem-ufs-workload-portability.md",
   "knowledge/system/specifications/subsystem-utterance-personalisation.md",
   "knowledge/system/specifications/subsystem-video-corrections.md",
+  "knowledge/system/specifications/subsystem-vigil-consultation.md",
   "knowledge/system/specifications/subsystem-vpn-cli.md",
   "knowledge/system/specifications/subsystem-vps-power.md",
   "knowledge/system/specifications/subsystem-web-ingest.md",
@@ -571,6 +573,7 @@
   "knowledge/system/specifications/windowed-retention.md",
   "knowledge/system/specifications/witness-coordinate-invariance.md",
   "knowledge/system/specifications/witness-provenance.md",
+  "knowledge/system/specifications/worktree-verify.md",
   "knowledge/system/specifications/world-redundancy.md",
   "knowledge/system/subsystem-paper.md",
   "knowledge/system/subsystem-tasks.md",
@@ -665,6 +668,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "c4505a491afa016e6c53f179fba7a43c50175b3d",
- "src_oid": "07e12282f7b3b4fd"
+ "rev": "c14b2b7546f6ba74300f96d4b26e6a71f245901b",
+ "src_oid": "fd5e08badb3b97e8"
 }
