@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T12:05:23+00:00",
+ "at": "2026-12-07T15:19:40+00:00",
  "domain": [
   ".state/engage/olgarozet/slots.json",
   "config/code_dirs.txt",
@@ -143,6 +143,7 @@
   "knowledge/system/specifications/computational-resource.md",
   "knowledge/system/specifications/contract-parameterization.md",
   "knowledge/system/specifications/control-parameter-derivation.md",
+  "knowledge/system/specifications/correspondence.md",
   "knowledge/system/specifications/coterminal-lifetime.md",
   "knowledge/system/specifications/crdt.md",
   "knowledge/system/specifications/credential-autonomy.md",
@@ -317,6 +318,7 @@
   "knowledge/system/specifications/provider/lyria.md",
   "knowledge/system/specifications/provider/mistral.md",
   "knowledge/system/specifications/provider/neznayu-vision.md",
+  "knowledge/system/specifications/provider/ozon.md",
   "knowledge/system/specifications/provider/pollinations.md",
   "knowledge/system/specifications/provider/polza-image-gen.md",
   "knowledge/system/specifications/provider/polza-image-upscale.md",
@@ -389,6 +391,7 @@
   "knowledge/system/specifications/subsystem-browser-profile.md",
   "knowledge/system/specifications/subsystem-budget-provenance.md",
   "knowledge/system/specifications/subsystem-burst-substrate.md",
+  "knowledge/system/specifications/subsystem-campaign-review-bundle.md",
   "knowledge/system/specifications/subsystem-campaign-style-pool-emergence.md",
   "knowledge/system/specifications/subsystem-capability-reference-monitor.md",
   "knowledge/system/specifications/subsystem-capability-resolution.md",
@@ -405,6 +408,7 @@
   "knowledge/system/specifications/subsystem-counterparty-engagement.md",
   "knowledge/system/specifications/subsystem-counterparty-settlement.md",
   "knowledge/system/specifications/subsystem-cross-surface-complementarity.md",
+  "knowledge/system/specifications/subsystem-cybernetic-economy.md",
   "knowledge/system/specifications/subsystem-degradation-alerting.md",
   "knowledge/system/specifications/subsystem-device-privacy.md",
   "knowledge/system/specifications/subsystem-direction-audit.md",
@@ -441,6 +445,7 @@
   "knowledge/system/specifications/subsystem-local-llm.md",
   "knowledge/system/specifications/subsystem-managed-edge-function.md",
   "knowledge/system/specifications/subsystem-manner-model.md",
+  "knowledge/system/specifications/subsystem-marginal-return.md",
   "knowledge/system/specifications/subsystem-media-approval.md",
   "knowledge/system/specifications/subsystem-media-clips.md",
   "knowledge/system/specifications/subsystem-memory-consultation.md",
@@ -520,6 +525,7 @@
   "knowledge/system/specifications/subsystem-vpn-cli.md",
   "knowledge/system/specifications/subsystem-vps-power.md",
   "knowledge/system/specifications/subsystem-web-ingest.md",
+  "knowledge/system/specifications/subsystem-web-surface.md",
   "knowledge/system/specifications/subsystem-whatsapp.md",
   "knowledge/system/specifications/subsystem-wifi-credential.md",
   "knowledge/system/specifications/subsystem-windows-leg.md",
@@ -666,6 +672,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "932159b487d0dde33e214f84739e6593331a0553",
- "src_oid": "bf010b1d16f31de8"
+ "rev": "946f304f900b5eef5fe75dd74620ec38614fa3cb",
+ "src_oid": "1f45fcc96b26f9df"
 }
