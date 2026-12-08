@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T17:07:11+00:00",
+ "at": "2026-12-08T19:50:43+00:00",
  "domain": [
   ".state/engage/olgarozet/slots.json",
   "config/code_dirs.txt",
@@ -217,6 +217,7 @@
   "knowledge/system/specifications/form/presentation-deck.md",
   "knowledge/system/specifications/form/study-guide.md",
   "knowledge/system/specifications/form/travel-landing.md",
+  "knowledge/system/specifications/form/video-cards.md",
   "knowledge/system/specifications/formal-rigor.md",
   "knowledge/system/specifications/fractal-canonical-fold.md",
   "knowledge/system/specifications/fractal-tunneling.md",
@@ -337,6 +338,7 @@
   "knowledge/system/specifications/reader.md",
   "knowledge/system/specifications/realizer-derivation.md",
   "knowledge/system/specifications/recognition.md",
+  "knowledge/system/specifications/reconcile-base.md",
   "knowledge/system/specifications/record-grammar.md",
   "knowledge/system/specifications/region-dual-posture.md",
   "knowledge/system/specifications/relevant-surface.md",
@@ -578,6 +580,7 @@
   "knowledge/system/specifications/windowed-retention.md",
   "knowledge/system/specifications/witness-coordinate-invariance.md",
   "knowledge/system/specifications/witness-provenance.md",
+  "knowledge/system/specifications/worktree-verify.md",
   "knowledge/system/specifications/world-redundancy.md",
   "knowledge/system/subsystem-paper.md",
   "knowledge/system/subsystem-tasks.md",
@@ -672,6 +675,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "4983db8e28469abfd105d335ce35c15c3ebeca31",
- "src_oid": "2072c3d9e6838629"
+ "rev": "f9b716bd0681b6f3bb17dfc42c73b6f1d079c962",
+ "src_oid": "d22f1cc829765076"
 }
