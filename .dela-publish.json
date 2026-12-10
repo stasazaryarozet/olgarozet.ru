@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T16:50:56+00:00",
+ "at": "2026-12-10T17:22:45+00:00",
  "domain": [
   ".state/engage/olgarozet/slots.json",
   "config/code_dirs.txt",
@@ -217,7 +217,6 @@
   "knowledge/system/specifications/form/presentation-deck.md",
   "knowledge/system/specifications/form/study-guide.md",
   "knowledge/system/specifications/form/travel-landing.md",
-  "knowledge/system/specifications/form/video-cards.md",
   "knowledge/system/specifications/formal-rigor.md",
   "knowledge/system/specifications/fractal-canonical-fold.md",
   "knowledge/system/specifications/fractal-tunneling.md",
@@ -338,7 +337,6 @@
   "knowledge/system/specifications/reader.md",
   "knowledge/system/specifications/realizer-derivation.md",
   "knowledge/system/specifications/recognition.md",
-  "knowledge/system/specifications/reconcile-base.md",
   "knowledge/system/specifications/record-grammar.md",
   "knowledge/system/specifications/region-dual-posture.md",
   "knowledge/system/specifications/relevant-surface.md",
@@ -676,5 +674,5 @@
   "scripts/utils/git_publish.py"
  ],
  "rev": "04e8d09d75ca6d87b26a9cfed45a81f57c710c97",
- "src_oid": "aae03b7660d6602e"
+ "src_oid": "04b8a72a95949b53"
 }
