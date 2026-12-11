@@ -260,6 +260,10 @@
       const textSized = ctl.tagName === 'SELECT' || !/^(checkbox|radio)$/i.test(ctl.type || '');
       if (!textSized || ctlRect.width <= 0) return false;
       if (ctlRect.width < P.min_readable_word_ch * chPxOf(ctl)) return true;
+      const ctlCs = getComputedStyle(ctl);
+      // Controls visually hidden behind a styled ellipsis-truncating overlay (opacity: 0) or with explicit CSS ellipsis
+      // already truncate long selected option labels without needing the entire scope's labels collapsed into bare icons.
+      if (ctlCs.opacity === '0' || ctlCs.textOverflow === 'ellipsis') return false;
       const needPx = controlTextNeedPx(ctl);
       return needPx > 0 && ctlRect.width + P.tolerance_px < needPx;
     });
