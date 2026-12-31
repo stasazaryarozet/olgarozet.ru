@@ -62,7 +62,7 @@
   setInterval(window.__applyTheme, 300000);
 })();
 </script>
-<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=d010c5cafe"); @import url("/styles.css?v=13836a62d5");</style>
+<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=d66286f393"); @import url("/styles.css?v=8d07cd976d");</style>
 <link as="image" fetchpriority="high" href="/olga_footer.webp" rel="preload"/>
 <script>
 (function(){var C={"root": "bf", "text": "bf-t", "icon": "bf-i"},K="order:";function apply(b,s,order){var oldest=order==="oldest";s.setAttribute("data-order",oldest?"oldest":"newest");b.setAttribute("aria-pressed",oldest?"true":"false");var lbl=oldest?(b.dataset.labelOn||""):(b.dataset.labelOff||"");if(b.dataset.svgToggle==="1"){if(lbl){b.setAttribute("aria-label",lbl);b.setAttribute("title",lbl);}return;}var sym=oldest?(b.dataset.symbolOn||""):(b.dataset.symbolOff||"");var bf=C.root?b.querySelector("."+C.root):null;var bt=C.text?b.querySelector("."+C.text):null;var bi=C.icon?b.querySelector("."+C.icon):null;if(bt){bt.textContent=lbl;if(bi&&sym)bi.textContent=sym;if(bf&&bf.hasAttribute("title"))bf.setAttribute("title",lbl);}else{b.textContent=lbl;}}function init(){var btns=document.querySelectorAll("[data-order-toggle]");for(var i=0;i<btns.length;i++){(function(b){var target=b.dataset.target||"";var s=target?document.getElementById(target):null;if(!s)return;var saved="";try{saved=localStorage.getItem(K+target)||"";}catch(e){}if(saved==="oldest"||saved==="newest"){apply(b,s,saved);}b.addEventListener("click",function(){var next=s.getAttribute("data-order")==="oldest"?"newest":"oldest";apply(b,s,next);try{localStorage.setItem(K+target,next);}catch(e){}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);});})(btns[i]);}if(typeof window["fitBiform"]==="function")window["fitBiform"](document);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
@@ -232,8 +232,21 @@
 <h2 data-case="upper" id="journal-heading">Журнал</h2>
 <div class="journal-toolbar">
 <nav class="tabs journal-controls" data-bf-scope="row"> <button aria-label="Сначала старое" aria-pressed="false" class="order-toggle" data-label-off="Сначала старое" data-label-on="Сначала новое" data-order-toggle="1" data-picto-switch="1" data-svg-toggle="1" data-symbol-off="⬆️" data-symbol-on="⬇️" data-target="journal" title="Сначала старое" type="button"><span aria-hidden="true" class="ps-seg ps-off"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 18" width="20"><path d="M4.5 3v11M2 11.5L4.5 14l2.5-2.5"></path><path d="M10 4h8M10 9h5.5M10 14h3"></path></svg></span><span aria-hidden="true" class="ps-seg ps-on"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 18" width="20"><path d="M4.5 15V4M2 6.5L4.5 4 7 6.5"></path><path d="M10 4h3M10 9h5.5M10 14h8"></path></svg></span></button></nav>
+<nav aria-label="Серии" class="tabs tag-tabs"><button aria-pressed="true" class="tab" data-case="plain" data-journal-tag="" type="button">Все</button><button aria-pressed="false" class="tab" data-case="plain" data-journal-tag="Искусство" type="button">Искусство</button></nav>
 </div>
 </header>
+<article class="post" data-band="odd" id="marie-claire-maison-2026-09">
+<h3 data-case="upper" data-role="work-title"><a href="http://mcmaison.ru/how-to-trends/chto-stalo-trendom-a-chto-ostalos-na-stendakh-maison-and-objet-spustya-vosem-mesyacev">Что стало трендом,<br/>а что осталось на стендах<br/>Maison&amp;Objet<br/>спустя восемь месяцев —</a></h3>
+<p class="post-when">25 сентября 2026</p>
+<p class="also-published as-is"><span class="also-label">Также размещено в</span><br/><a href="https://t.me/olga_rozet/113" rel="noopener noreferrer" target="_blank">Telegram</a></p>
+</article>
+<article class="post" data-band="even" data-tags="Искусство" id="art-cardboards">
+<h3 data-case="upper" data-role="work-title"><a href="/art/cardboards/">Карт|инки на карт|оне</a></h3>
+<p class="post-when">8 сентября 2026</p>
+<p class="post-tags"><span class="post-tag" data-tag="Искусство">Искусство</span></p>
+<p class="post-summary">во многих смыслах природная<br/>графика</p>
+<p class="also-published as-is"><span class="also-label">Также размещено в</span><br/><a href="https://www.instagram.com/p/DdCm-zfCaGE/" rel="noopener noreferrer" target="_blank">Instagram</a></p>
+</article>
 <article class="post" data-band="odd" id="pegasus-verdon-gorge">
 <h3 data-case="upper" data-role="work-title"><a href="/journal/#pegasus-verdon-gorge">Пегас Вердонского ущелья</a></h3>
 <p class="post-when">3 сентября 2026</p>
