@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <!-- DELA-DERIVED: deriver=scripts/site_generator.py:_layout content=knowledge/people/olgarozet/site/data.yaml form=knowledge/people/olgarozet/site/styles.css -->
-<html lang="ru">
+<html data-heading-case="upper" lang="ru">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
@@ -62,13 +62,13 @@
   setInterval(window.__applyTheme, 300000);
 })();
 </script>
-<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=20ef616c2e"); @import url("/styles.css?v=756a6d1636");</style>
+<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=f4f45f04e9"); @import url("/styles.css?v=2361dae029");</style>
 <script>
 (function(){function run(){document.querySelectorAll('.gallery[data-shuffle="1"]').forEach(function(g){var kids=Array.prototype.slice.call(g.children);for(var i=kids.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=kids[i];kids[i]=kids[j];kids[j]=tmp;}var frag=document.createDocumentFragment();kids.forEach(function(k){frag.appendChild(k);});g.appendChild(frag);});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
 </script>
 </head>
 <body>
-<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
+<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" class="nav-back" href="/"><span aria-hidden="true" class="nav-arrow">←</span><span class="nav-label">olgarozet.ru</span></a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
 <main id="main" role="main">
 <div class="progress-bar" id="progress"></div>
 <div class="gallery" data-shuffle="1">
@@ -173,6 +173,26 @@
 </div>
 </main>
 <script>
+document.documentElement.setAttribute('data-js', '1');
+function _openPrintDetails() { var r = document.documentElement; if (r.getAttribute('data-theme') === 'night') { r.setAttribute('data-print-prev-theme', 'night'); r.setAttribute('data-theme', 'day'); } document.querySelectorAll('details[data-print-open]:not([open])').forEach((d) => { d.setAttribute('data-print-was-closed', '1'); d.open = true; }); }
+function _restorePrintState() { var r = document.documentElement; var pt = r.getAttribute('data-print-prev-theme'); if (pt) { r.removeAttribute('data-print-prev-theme'); r.setAttribute('data-theme', pt); } r.removeAttribute('data-print-block'); document.querySelectorAll('[data-print-target]').forEach((el) => el.removeAttribute('data-print-target')); document.querySelectorAll('details[data-print-was-closed="1"]').forEach((d) => { d.removeAttribute('data-print-was-closed'); d.open = false; }); }
+window.addEventListener('beforeprint', _openPrintDetails);
+window.addEventListener('afterprint', _restorePrintState);
+document.addEventListener('click', (ev) => {
+  const act = ev.target && ev.target.closest && ev.target.closest('[data-action]');
+  if (!act) return;
+  const kind = act.getAttribute('data-action');
+  if (kind === 'scroll-top') { ev.preventDefault(); window.scrollTo(0, 0); }
+  else if (kind === 'print') {
+    if (act.getAttribute('data-print-scope') === 'block') { const sec = act.closest('section'); if (sec) { sec.setAttribute('data-print-target', '1'); document.documentElement.setAttribute('data-print-block', '1'); } }
+    _openPrintDetails();
+    const waits = Array.from(document.querySelectorAll('img[loading="lazy"]')).map((img) => {
+      img.loading = 'eager';
+      return img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); });
+    });
+    Promise.race([Promise.all(waits), new Promise((r) => setTimeout(r, 3500))]).then(() => window.print());
+  }
+});
 (function(){
   function _applyWindows(){
     var nodes = document.querySelectorAll('[data-visible-until],[data-visible-from]');

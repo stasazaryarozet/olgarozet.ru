@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <!-- DELA-DERIVED: deriver=scripts/site_generator.py:_layout content=knowledge/people/olgarozet/site/data.yaml form=knowledge/people/olgarozet/site/styles.css -->
-<html lang="ru">
+<html data-heading-case="upper" lang="ru">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
@@ -62,7 +62,7 @@
   setInterval(window.__applyTheme, 300000);
 })();
 </script>
-<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=20ef616c2e"); @import url("/styles.css?v=756a6d1636");</style>
+<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=f4f45f04e9"); @import url("/styles.css?v=2361dae029");</style>
 <link as="image" fetchpriority="high" href="/olga_footer.webp" rel="preload"/>
 <style>
   [data-bf-mode="text"] [data-bf-probe], [data-bf-mode="text"][data-bf-probe], .bf, .bf * { overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important; }
@@ -491,7 +491,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
-<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
+<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" class="nav-back" href="/"><span aria-hidden="true" class="nav-arrow">←</span><span class="nav-label">olgarozet.ru</span></a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
 <button aria-label="Тема: авто (по солнцу) — переключить" class="theme-toggle" data-theme-toggle="" type="button">◐</button><script>(function(){var STATES=["auto", "day", "night"],GLYPHS={"auto": "◐", "day": "☀", "night": "☾"},LABELS={"auto": "Тема: авто (по солнцу)", "day": "Тема: дневная", "night": "Тема: ночная"},STORAGE_KEY="theme.v1",MODE_VALUES=["day", "night"],SUFFIX=" — переключить",CYCLE=["day", "night"],MODE_ATTR="data-theme";var btn=document.querySelector("[data-theme-toggle]");if(!btn)return;function current(){var s=null;try{s=localStorage.getItem(STORAGE_KEY);}catch(e){}return (MODE_VALUES.indexOf(s)!==-1)?s:STATES[0];}function paint(st){btn.textContent=GLYPHS[st]||GLYPHS[STATES[0]];btn.setAttribute("aria-label",(LABELS[st]||LABELS[STATES[0]])+SUFFIX);}paint(current());function rendered(){var a=null;try{a=document.documentElement.getAttribute(MODE_ATTR);}catch(e){}return (CYCLE.indexOf(a)!==-1)?a:null;}btn.addEventListener("click",function(){var seen=rendered();var i=CYCLE.indexOf(seen);var next=CYCLE[(i+1)%CYCLE.length];try{localStorage.setItem(STORAGE_KEY,next);}catch(e){}if(window.__applyTheme)window.__applyTheme();paint(next);});})();</script>
 <main id="main" role="main">
 <article class="article-wrapper">
@@ -557,12 +557,23 @@ const footer = document.querySelector('.footer-content');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
 }, { threshold: 0.1 });
+observer.observe(footer);
+</script>
+<link href="/media.css?v=744681fc8d" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js?v=92f3b45bf9"></script>
+<script>
+document.documentElement.setAttribute('data-js', '1');
+function _openPrintDetails() { var r = document.documentElement; if (r.getAttribute('data-theme') === 'night') { r.setAttribute('data-print-prev-theme', 'night'); r.setAttribute('data-theme', 'day'); } document.querySelectorAll('details[data-print-open]:not([open])').forEach((d) => { d.setAttribute('data-print-was-closed', '1'); d.open = true; }); }
+function _restorePrintState() { var r = document.documentElement; var pt = r.getAttribute('data-print-prev-theme'); if (pt) { r.removeAttribute('data-print-prev-theme'); r.setAttribute('data-theme', pt); } r.removeAttribute('data-print-block'); document.querySelectorAll('[data-print-target]').forEach((el) => el.removeAttribute('data-print-target')); document.querySelectorAll('details[data-print-was-closed="1"]').forEach((d) => { d.removeAttribute('data-print-was-closed'); d.open = false; }); }
+window.addEventListener('beforeprint', _openPrintDetails);
+window.addEventListener('afterprint', _restorePrintState);
 document.addEventListener('click', (ev) => {
   const act = ev.target && ev.target.closest && ev.target.closest('[data-action]');
   if (!act) return;
   const kind = act.getAttribute('data-action');
   if (kind === 'scroll-top') { ev.preventDefault(); window.scrollTo(0, 0); }
   else if (kind === 'print') {
+    if (act.getAttribute('data-print-scope') === 'block') { const sec = act.closest('section'); if (sec) { sec.setAttribute('data-print-target', '1'); document.documentElement.setAttribute('data-print-block', '1'); } }
+    _openPrintDetails();
     const waits = Array.from(document.querySelectorAll('img[loading="lazy"]')).map((img) => {
       img.loading = 'eager';
       return img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); });
@@ -570,10 +581,6 @@ document.addEventListener('click', (ev) => {
     Promise.race([Promise.all(waits), new Promise((r) => setTimeout(r, 3500))]).then(() => window.print());
   }
 });
-observer.observe(footer);
-</script>
-<link href="/media.css?v=744681fc8d" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js?v=4c77ad0234"></script>
-<script>
 (function(){
   function _applyWindows(){
     var nodes = document.querySelectorAll('[data-visible-until],[data-visible-from]');

@@ -20,6 +20,12 @@
 
   var POLL = 'poll', RECOVER = 'recover';
   var HEX64 = /^[0-9a-f]{64}$/i;
+  var SAFE_URL = /^https?:\/\//i;
+
+  function safeUrl(u) {
+    var s = String(u == null ? '' : u).trim();
+    return SAFE_URL.test(s) ? s : null;
+  }
 
   function put(o, patch) { return Object.assign({}, o, patch); }
 
@@ -201,7 +207,7 @@
       return {s: put(s, {obs: ev.obs, rec: rec, inflight: false}), plan: true};
     },
     recover: function (s, ev, cfg) {
-      var key = recoveryKey(ev.input, cfg.key);
+      var key = recoveryKey(ev.input, cfg.keys || cfg.key);
       return key ? {s: put(s, {recover: {busy: true}}), fetch: {purpose: RECOVER, key: key}}
                  : {s: put(s, {recover: {say: 'recover_bad'}})};
     }
@@ -218,7 +224,8 @@
     var rcCfg = cfg.receipt && typeof cfg.receipt === 'object' ? cfg.receipt : null;
     var rcSay = rc && rcCfg ? (rc.state === 'issued' ? rcCfg.issued : rcCfg.pending) : null;
     var confirming = !!(s.rec && s.rec.return_result === 'success' &&
-      (view.state === 'checking' || view.state === 'owed' || view.state === 'waiting' || view.state === 'late'));
+      (view.state === 'checking' || view.state === 'owed' || view.state === 'waiting' ||
+       view.state === 'late' || view.state === 'unreachable' || view.state === 'review'));
     return {
       box_hidden: view.state === 'composing' && !url,
       say: sayOf(cfg, view.say || view.state, view.reason),
@@ -284,7 +291,16 @@
   }
 
   // Проверка ФОРМАТА кода из назначения (префикс, разделитель, длина, алфавит) — и только.
+  // Принимает как одну спецификацию `K`, так и массив спецификаций `K[]` (несколько предложений на одной странице).
   function recoveryKey(s, K) {
+    if (Array.isArray(K)) {
+      for (var i = 0; i < K.length; i++) {
+        var matched = recoveryKey(s, K[i]);
+        if (matched) return matched;
+      }
+      return null;
+    }
+    if (!K) return null;
     var head = K.ref + K.sep, n = head.length + K.length;
     function ok(k) {
       return k.indexOf(head) === 0 && k.length === n &&
@@ -332,7 +348,7 @@
     doc = doc || root.document;
     function $(id) { return doc.getElementById(id); }
     var box = $('pay-status'), say = $('pay-status-say'), orderEl = $('pay-status-order'), open = $('pay-status-open');
-    var sform = $('checkout-server-form');
+    var sform = $('checkout-server-form'), aidBox = $('checkout-aid');
     var paid = $('pay-status-paid'), elapsed = $('pay-status-elapsed');
     var rcBox = $('pay-status-receipt'), rcSay = $('pay-status-receipt-say'), rcLink = $('pay-status-receipt-link');
     var form = $('pay-status-recover'), ref = $('pay-status-ref'), rsay = $('pay-status-recover-say');
@@ -379,14 +395,29 @@
             orderEl.hidden = true;
           }
         }
-        if (open && row.open_url) { open.href = row.open_url; open.hidden = false; }
-        if (sform) sform.hidden = !!row.open_url || !!row.confirming;
+        var safeOpen = safeUrl(row.open_url);
+        if (open) {
+          if (safeOpen) { open.href = safeOpen; open.hidden = false; }
+          else { open.hidden = true; open.removeAttribute('href'); }
+        }
+        if (sform) {
+          var locked = !!(row.open_url || row.confirming);
+          var prevLock = sform.getAttribute('data-status-lock') === '1';
+          if (locked) sform.setAttribute('data-status-lock', '1');
+          else sform.removeAttribute('data-status-lock');
+          sform.hidden = !!row.open_url || !!row.confirming || sform.getAttribute('data-awaiting-selection') === '1';
+          if (aidBox && locked) aidBox.hidden = true;
+          if (prevLock !== locked && typeof doc.dispatchEvent === 'function' && typeof root.CustomEvent === 'function') {
+            doc.dispatchEvent(new root.CustomEvent('dela:pay-status', {detail: {locked: locked}}));
+          }
+        }
         if (paid) paid.hidden = row.paid_hidden;
         if (rcBox) rcBox.hidden = row.receipt_hidden;
         if (rcSay && row.receipt_say != null) rcSay.textContent = row.receipt_say;
         if (rcLink) {
-          if (row.receipt_url) { rcLink.href = row.receipt_url; rcLink.hidden = false; }
-          else rcLink.hidden = true;
+          var safeRc = safeUrl(row.receipt_url);
+          if (safeRc) { rcLink.href = safeRc; rcLink.hidden = false; }
+          else { rcLink.hidden = true; rcLink.removeAttribute('href'); }
         }
         if (rsay && row.recover_say != null) rsay.textContent = row.recover_say;
         if (btn) btn.disabled = row.recover_busy;
@@ -400,6 +431,11 @@
     function load() { try { return JSON.parse(root.sessionStorage.getItem(home) || 'null'); } catch (e) { return null; } }
 
     doc.addEventListener('visibilitychange', function () { dispatch({kind: visible() ? 'visible' : 'hidden'}); });
+    if (root && root.addEventListener) {
+      root.addEventListener('pageshow', function (ev) {
+        if (ev && ev.persisted) dispatch({kind: visible() ? 'visible' : 'hidden'});
+      });
+    }
     if (paid) paid.addEventListener('click', function () { dispatch({kind: 'paid'}); });
     if (form && ref) form.addEventListener('submit', function (ev) {
       ev.preventDefault();

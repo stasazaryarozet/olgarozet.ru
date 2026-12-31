@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 
 <!-- DELA-DERIVED: deriver=scripts/site_generator.py:_layout content=knowledge/people/olgarozet/site/data.yaml form=knowledge/people/olgarozet/site/styles.css -->
-<html lang="ru">
+<html data-heading-case="upper" lang="ru">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Записаться — Ольга Розет</title>
-<meta content="Подключить к вашему делу на 40 минут — 15 000 ₽" name="description"/>
+<meta content="Подключить к вашему делу на 40 минут — 15 000 ₽" name="description"/>
 <link href="https://olgarozet.ru/init/" rel="canonical"/>
 <link href="https://olgarozet.ru/feed.xml" rel="alternate" title="Ольга Розет" type="application/rss+xml"/>
 <link href="https://olgarozet.ru/journal/feed.xml" rel="alternate" title="Ольга Розет — Журнал" type="application/rss+xml"/>
@@ -15,14 +15,14 @@
 <link href="https://olgarozet.ru/walks/feed.xml" rel="alternate" title="Ольга Розет — Прогулки" type="application/rss+xml"/>
 <meta content="website" property="og:type"/>
 <meta content="Записаться — Ольга Розет" property="og:title"/>
-<meta content="Подключить к вашему делу на 40 минут — 15 000 ₽" property="og:description"/>
+<meta content="Подключить к вашему делу на 40 минут — 15 000 ₽" property="og:description"/>
 <meta content="Ольга Розет" property="og:site_name"/>
 <meta content="https://olgarozet.ru/init/" property="og:url"/>
 <meta content="https://olgarozet.ru/olga_footer.png" property="og:image"/>
 <meta content="ru_RU" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Записаться — Ольга Розет" name="twitter:title"/>
-<meta content="Подключить к вашему делу на 40 минут — 15 000 ₽" name="twitter:description"/>
+<meta content="Подключить к вашему делу на 40 минут — 15 000 ₽" name="twitter:description"/>
 <meta content="https://olgarozet.ru/olga_footer.png" name="twitter:image"/>
 <link href="/favicon.ico" rel="icon" sizes="32x32"/>
 <link href="/favicon.png" rel="icon" type="image/png"/>
@@ -62,84 +62,45 @@
   setInterval(window.__applyTheme, 300000);
 })();
 </script>
-<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=20ef616c2e"); @import url("/styles.css?v=756a6d1636");</style>
-<style>
-.booking{max-width:420px;margin:0 auto;padding:max(2.5rem,var(--chrome-clear,4.75rem)) 1.5rem 2rem}
-.booking h1,.booking h2{font-size:var(--fs-m);text-align:center;font-weight:600;margin-bottom:.15rem}
-.sub{text-align:center;color:var(--muted,#666);font-size:var(--fs-xs)}
-.tz{text-align:center;color:var(--muted,#666);font-size:var(--fs-xs);margin-bottom:1rem}
-.day{margin-bottom:.8rem}
-.day-label{font-size:var(--fs-xs);color:var(--muted,#666);margin-bottom:.3rem;font-weight:500}
-.slots-grid{display:flex;flex-wrap:wrap;gap:.3rem}
-.t{display:inline-flex;align-items:center;justify-content:center;min-width:3.5rem;min-height:3rem;padding:.5rem 1rem;background:var(--surface,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--rule,#ddd);border-radius:2rem;cursor:pointer;font-size:var(--fs-xs);transition:border-color .15s,background .15s,color .15s,transform .1s;user-select:none;-webkit-tap-highlight-color:transparent}
-.t:hover{border-color:var(--ink,#1a1a1a)}
-.t:focus-visible{outline:2px solid var(--ink,#1a1a1a);outline-offset:2px}
-.t:active{transform:scale(.95)}
-.t.on{background:var(--ink,#1a1a1a);color:var(--surface,#fff);border-color:var(--ink,#1a1a1a)}
-.more{text-align:center;margin:.6rem 0}
-.more button{background:none;border:none;color:var(--muted,#666);font-size:var(--fs-xs);cursor:pointer;font-family:inherit;padding:.5rem 1rem}
-.bk-form{overflow:hidden;max-height:0;opacity:0;transition:max-height .35s ease,opacity .3s ease;margin-top:0}
-.bk-form.open{max-height:20rem;opacity:1;margin-top:1rem}
-.bk-label{display:block;font-size:var(--fs-xs);color:var(--muted,#666);margin-bottom:.15rem;margin-top:.4rem}
-.bk-input{display:block;width:100%;padding:.75rem .9rem;background:var(--surface,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--rule,#ddd);border-radius:.5rem;font-size:var(--fs-xs);font-family:inherit;transition:border-color .15s}
-.bk-input:focus{border-color:var(--ink,#1a1a1a);outline:none}
-.bk-input.ok{border-color:#2a7a2a}
-.bk-input.err{border-color:#c00;animation:shake .3s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.bk-btn{display:block;width:100%;padding:.9rem;margin-top:.6rem;background:var(--cta-bg,var(--link));color:var(--cta-text,#fff);border:none;border-radius:.5rem;font-size:var(--fs-xs);font-weight:500;cursor:pointer;font-family:inherit;min-height:3rem;letter-spacing:.03em;transition:background .15s,opacity .15s}
-.bk-btn:hover:not(:disabled){opacity:.85}
-.bk-btn:focus-visible{outline:2px solid var(--ink,#1a1a1a);outline-offset:2px}
-.bk-btn:disabled{opacity:.45;cursor:default;pointer-events:none}
-.bk-btn.sending{opacity:.7}
-.result{text-align:center;padding:2rem 0;line-height:1.6}
-.result b{display:block;font-size:var(--fs-s);margin-bottom:.5rem}
-.result .next{color:var(--muted,#666);font-size:var(--fs-xs);margin-top:.5rem}
-.msg{text-align:center;padding:.6rem;line-height:1.5;font-size:var(--fs-xs)}
-.msg.error{color:#c00}
-.back{text-align:center;margin-top:1.5rem}
-.back a{display:inline-flex;align-items:center;min-height:var(--touch-min,44px);color:var(--muted,#666);font-size:var(--fs-xs);text-decoration:none;border:none}
-.no-slots{text-align:center;color:var(--muted,#666);padding:1.5rem 0;line-height:1.6}
-.no-slots a{color:var(--ink,#1a1a1a)}
-@media (prefers-reduced-motion:reduce){.bk-form{transition:none}.t{transition:none}.bk-input{transition:none}.bk-btn{transition:none}.bk-input.err{animation:none}.booking-empty .empty-contact a{transition:none}}
-</style>
+<style>@layer floor, owner, form; @import url("/_tokens.generated.css?v=f4f45f04e9"); @import url("/styles.css?v=2361dae029"); @import url("/site-booking.css?v=75219857c1") layer(owner);</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
-<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" href="/">← olgarozet.ru</a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
+<nav aria-label="Навигация" class="nav-fade"><span class="nav-left"><a aria-label="На главную" class="nav-back" href="/"><span aria-hidden="true" class="nav-arrow">←</span><span class="nav-label">olgarozet.ru</span></a></span><span class="nav-right"><a href="https://olgarozet.ru/getbusy/">Доступ для учеников</a></span></nav>
 <button aria-label="Тема: авто (по солнцу) — переключить" class="theme-toggle" data-theme-toggle="" type="button">◐</button><script>(function(){var STATES=["auto", "day", "night"],GLYPHS={"auto": "◐", "day": "☀", "night": "☾"},LABELS={"auto": "Тема: авто (по солнцу)", "day": "Тема: дневная", "night": "Тема: ночная"},STORAGE_KEY="theme.v1",MODE_VALUES=["day", "night"],SUFFIX=" — переключить",CYCLE=["day", "night"],MODE_ATTR="data-theme";var btn=document.querySelector("[data-theme-toggle]");if(!btn)return;function current(){var s=null;try{s=localStorage.getItem(STORAGE_KEY);}catch(e){}return (MODE_VALUES.indexOf(s)!==-1)?s:STATES[0];}function paint(st){btn.textContent=GLYPHS[st]||GLYPHS[STATES[0]];btn.setAttribute("aria-label",(LABELS[st]||LABELS[STATES[0]])+SUFFIX);}paint(current());function rendered(){var a=null;try{a=document.documentElement.getAttribute(MODE_ATTR);}catch(e){}return (CYCLE.indexOf(a)!==-1)?a:null;}btn.addEventListener("click",function(){var seen=rendered();var i=CYCLE.indexOf(seen);var next=CYCLE[(i+1)%CYCLE.length];try{localStorage.setItem(STORAGE_KEY,next);}catch(e){}if(window.__applyTheme)window.__applyTheme();paint(next);});})();</script>
 <main id="main" role="main">
 <div class="booking">
 <h2 data-case="upper">Консультация</h2>
-<p class="sub">40 мин · 15 000 ₽ · В Москве или онлайн или в Сербию с 18 декабря</p>
+<p class="sub">15 000 ₽ · В Сербии или онлайн</p>
 <p class="tz" id="tz-note">выберите удобное время</p>
 <noscript>
 <div class="no-slots">
 <p>Подключить к вашему делу на 40 минут</p>
-<p>Напишите для записи:</p>
+<p>Напишите для записи:</p>
 <p><a href="https://t.me/olgaroset" rel="noopener">@olgaroset</a> · <a href="mailto:o.g.rozet@gmail.com">o.g.rozet@gmail.com</a></p>
 </div>
 </noscript>
 <div aria-label="Выберите время" id="step-slots" role="listbox"></div>
-<div class="more" id="more" style="display:none">
-<button onclick="showAll()" type="button">ещё даты →</button>
+<div class="more" hidden="" id="more">
+<button onclick="showAll()" type="button">еще даты →</button>
 </div>
 <form aria-label="Контактные данные" class="bk-form" id="bk-form" novalidate="" onsubmit="return false">
 <label class="bk-label" for="bk-name">Имя</label>
 <input aria-required="true" autocomplete="name" class="bk-input" id="bk-name" minlength="2" name="name" required=""/>
-<label class="bk-label" for="bk-email">Эл. почта (для подтверждения, ссылки оплаты и чека <abbr>ФНС</abbr>)</label>
+<label class="bk-label" for="bk-email">Эл. почта (для подтверждения, ссылки оплаты и чека <abbr>ФНС</abbr>)</label>
 <input aria-required="true" autocomplete="email" class="bk-input" id="bk-email" name="email" required="" type="email"/>
-<label class="bk-label" for="bk-contact">Телефон или Telegram (для связи на встрече)</label>
+<label class="bk-label" for="bk-contact">Телефон или Telegram <span data-syn="paren">(для связи на встрече)</span></label>
 <input autocomplete="tel" class="bk-input" id="bk-contact" name="contact"/>
 <button aria-disabled="true" class="bk-btn" disabled="" id="bk-btn" type="submit">Выберите время</button>
 </form>
 <div aria-live="polite" class="msg" id="bk-msg" role="status"></div>
-<p class="back"><a href="/">← назад</a></p>
+<p class="back"><a class="nav-back" href="/"><span aria-hidden="true" class="nav-arrow">←</span><span class="nav-label">назад</span></a></p>
 </div>
 <script>
 var API="https://getbusy.olgarozet.ru/booking/olgarozet";
 var API_SLOTS="https://getbusy.olgarozet.ru/booking/slots/olgarozet";
 var RF_MODE=true;
-var SLOTS=[{"duration": 40, "event_id": "u2p7lc02tge69svreqhmbhtn6s", "id": "es_ce33a4ea10cc", "start": "2026-12-14T15:00:00+03:00", "tz": "Europe/Moscow"}, {"duration": 40, "event_id": "oh5q00n5qe4jsv5aqr9t9q9a4s", "id": "es_46fa6c957c50", "start": "2026-12-15T10:00:00+03:00", "tz": "Europe/Moscow"}, {"duration": 40, "event_id": "2r1ak5ch55c87jovutd8r5hkio", "id": "es_88783a3c9e86", "start": "2026-12-15T12:00:00+03:00", "tz": "Europe/Moscow"}, {"duration": 40, "event_id": "smr7rte1risln8s39eimsokh3c", "id": "es_39dfbe780ac1", "start": "2026-12-15T15:00:00+03:00", "tz": "Europe/Moscow"}];
+var SLOTS=[{"duration": 40, "event_id": "48ka4mnjeqsoodv5klggme3lgc", "id": "es_3693692e52ce", "start": "2026-12-31T12:00:00+01:00", "tz": "Europe/Belgrade"}, {"duration": 40, "event_id": "v3cg77enj8rkbq3o8j218oa88k", "id": "es_a7163e895b7a", "start": "2026-12-31T15:00:00+01:00", "tz": "Europe/Belgrade"}, {"duration": 40, "event_id": "lso45cscpqt6467r5ke97vl66g", "id": "es_5e2b4841b586", "start": "2027-01-01T10:00:00+01:00", "tz": "Europe/Belgrade"}, {"duration": 40, "event_id": "b2g7ejotsaeuq7om3frn8f51rs", "id": "es_9f7c9adf31cd", "start": "2027-01-01T12:00:00+01:00", "tz": "Europe/Belgrade"}, {"duration": 40, "event_id": "mmsum0327ipgmc1qil77g70g8g", "id": "es_8c86158be53c", "start": "2027-01-01T15:00:00+01:00", "tz": "Europe/Belgrade"}, {"duration": 40, "event_id": "kg07kaoknmp90bt7hbchnfm0dc", "id": "es_4b0768019be8", "start": "2027-01-04T10:00:00+01:00", "tz": "Europe/Belgrade"}, {"duration": 40, "event_id": "1m5ag0bvbi5le36sap57r31hl4", "id": "es_4b4e5d314dea", "start": "2027-01-04T12:00:00+01:00", "tz": "Europe/Belgrade"}, {"duration": 40, "event_id": "vps6avun8l20178e2v1qn9hafs", "id": "es_4342badaeaf0", "start": "2027-01-04T15:00:00+01:00", "tz": "Europe/Belgrade"}, {"duration": 40, "event_id": "8sqbvmfhsdrnebd8bscgsd6fao", "id": "es_2f12e4fb4631", "start": "2027-01-05T10:00:00+01:00", "tz": "Europe/Belgrade"}, {"duration": 40, "event_id": "geq1mlhco7av1cau324nsri03o", "id": "es_c28896e09915", "start": "2027-01-05T12:00:00+01:00", "tz": "Europe/Belgrade"}, {"duration": 40, "event_id": "rj1m14f5rtk20k80k6u9js4t90", "id": "es_8e94d456b3fc", "start": "2027-01-05T15:00:00+01:00", "tz": "Europe/Belgrade"}];
 var slot=null,allDays=[],submitted=false;
 
 function buildDays(list){
@@ -190,7 +151,7 @@ allDays.slice(0,n).forEach(function(d,i){
 el.innerHTML=h;
 el.querySelectorAll(".t").forEach(function(b){b.addEventListener("click",function(){pick(this)});});
 }
-function showAll(){render(allDays.length);document.getElementById("more").style.display="none"}
+function showAll(){render(allDays.length);document.getElementById("more").hidden=true}
 function pick(el){
 document.querySelectorAll(".t").forEach(function(s){s.classList.remove("on");s.setAttribute("aria-selected","false")});
 el.classList.add("on");el.setAttribute("aria-selected","true");
@@ -257,8 +218,28 @@ if(d.ok){submitted=true;
 }
 </script>
 </main>
-<link href="/media.css?v=744681fc8d" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js?v=4c77ad0234"></script>
+<link href="/media.css?v=744681fc8d" rel="stylesheet"/><script data-label-pause="Пауза" data-tz-local-note="({time} по вашему времени)" defer="" src="/media.js?v=92f3b45bf9"></script>
 <script>
+document.documentElement.setAttribute('data-js', '1');
+function _openPrintDetails() { var r = document.documentElement; if (r.getAttribute('data-theme') === 'night') { r.setAttribute('data-print-prev-theme', 'night'); r.setAttribute('data-theme', 'day'); } document.querySelectorAll('details[data-print-open]:not([open])').forEach((d) => { d.setAttribute('data-print-was-closed', '1'); d.open = true; }); }
+function _restorePrintState() { var r = document.documentElement; var pt = r.getAttribute('data-print-prev-theme'); if (pt) { r.removeAttribute('data-print-prev-theme'); r.setAttribute('data-theme', pt); } r.removeAttribute('data-print-block'); document.querySelectorAll('[data-print-target]').forEach((el) => el.removeAttribute('data-print-target')); document.querySelectorAll('details[data-print-was-closed="1"]').forEach((d) => { d.removeAttribute('data-print-was-closed'); d.open = false; }); }
+window.addEventListener('beforeprint', _openPrintDetails);
+window.addEventListener('afterprint', _restorePrintState);
+document.addEventListener('click', (ev) => {
+  const act = ev.target && ev.target.closest && ev.target.closest('[data-action]');
+  if (!act) return;
+  const kind = act.getAttribute('data-action');
+  if (kind === 'scroll-top') { ev.preventDefault(); window.scrollTo(0, 0); }
+  else if (kind === 'print') {
+    if (act.getAttribute('data-print-scope') === 'block') { const sec = act.closest('section'); if (sec) { sec.setAttribute('data-print-target', '1'); document.documentElement.setAttribute('data-print-block', '1'); } }
+    _openPrintDetails();
+    const waits = Array.from(document.querySelectorAll('img[loading="lazy"]')).map((img) => {
+      img.loading = 'eager';
+      return img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); });
+    });
+    Promise.race([Promise.all(waits), new Promise((r) => setTimeout(r, 3500))]).then(() => window.print());
+  }
+});
 (function(){
   function _applyWindows(){
     var nodes = document.querySelectorAll('[data-visible-until],[data-visible-from]');

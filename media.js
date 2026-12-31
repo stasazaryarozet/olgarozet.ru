@@ -542,7 +542,11 @@
       if (stageEl) {
         stageEl.setAttribute('data-media-mode', isAudio ? 'audio' : 'video');
         if (isAudio) stageEl.removeAttribute('data-active-aspect');
-        else stageEl.setAttribute('data-active-aspect', normalizeAspect(hit && hit.aspect));
+        else if (v.videoWidth > 0 && v.videoHeight > 0) {
+          stageEl.setAttribute('data-active-aspect', v.videoHeight > v.videoWidth ? 'portrait' : 'landscape');
+        } else {
+          stageEl.setAttribute('data-active-aspect', normalizeAspect(hit && hit.aspect));
+        }
       }
       if (origPoster) {
         if (isAudio) v.removeAttribute('poster');
@@ -609,6 +613,12 @@
       syncSize(initRung);
       syncModeUi(initRung);
     }
+    v.addEventListener('loadedmetadata', function () {
+      if (!stageEl || stageEl.getAttribute('data-media-mode') === 'audio') return;
+      if (v.videoWidth > 0 && v.videoHeight > 0) {
+        stageEl.setAttribute('data-active-aspect', v.videoHeight > v.videoWidth ? 'portrait' : 'landscape');
+      }
+    });
     if (modeWrap && audioRungId && rungs.length) {
       var videoRungs = rungs.filter(function (r) { return Number(r.height) > 0; })
         .sort(function (a, b) { return (Number(a.avg_kbps) || 0) - (Number(b.avg_kbps) || 0); });
@@ -1454,12 +1464,26 @@
       var rs = rates(el);
       if (rs.length < 2 || el.dataset.rateSyncArmed) return;
       el.dataset.rateSyncArmed = '1';
-      if (isFinite(saved) && rs.indexOf(saved) >= 0) {
-        el.playbackRate = saved;
-        el.defaultPlaybackRate = saved;
+      var defRate = parseFloat(el.getAttribute('data-rate-default'));
+      var initRate = (isFinite(saved) && rs.indexOf(saved) >= 0)
+        ? saved
+        : (isFinite(defRate) && rs.indexOf(defRate) >= 0 ? defRate : NaN);
+      if ('preservesPitch' in el) { el.preservesPitch = true; }
+      if (isFinite(initRate) && initRate > 0) {
+        el.defaultPlaybackRate = initRate;
+        el.playbackRate = initRate;
       }
+      el.addEventListener('loadedmetadata', function () {
+        var curSaved = parseFloat(store('get', rk));
+        var want = (isFinite(curSaved) && rs.indexOf(curSaved) >= 0) ? curSaved : initRate;
+        if (isFinite(want) && want > 0) {
+          el.defaultPlaybackRate = want;
+          el.playbackRate = want;
+        }
+      });
       el.addEventListener('ratechange', function () {
         if (isFinite(el.playbackRate) && el.playbackRate > 0) {
+          el.defaultPlaybackRate = el.playbackRate;
           store('set', rk, String(el.playbackRate));
         }
       });
@@ -1917,8 +1941,41 @@
     else window.addEventListener('load', startWaves, { once: true });
   }
 
+  /* ИНЛАЙН-ПРИМЕЧАНИЯ КВАЛИФИКАЦИИ УТВЕРЖДЕНИЙ (entity-claim-qualification::deliver.marked.form=inline_disclosure):
+     раскрывают пояснение прямо на месте в тексте без перехода в «подвал» документа (WAI-ARIA disclosure). */
+  function armClaimNotes() {
+    // imperative: DOM-event — делегированный переключатель инлайн-примечаний квалификации
+    if (document.documentElement.dataset.claimNotesArmed) return;
+    document.documentElement.dataset.claimNotesArmed = '1';
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('button.claim-qual-mark[aria-controls]') : null;
+      if (!btn) return;
+      var noteId = btn.getAttribute('aria-controls');
+      var note = noteId ? document.getElementById(noteId) : null;
+      if (!note) return;
+      var nextOpen = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      note.hidden = !nextOpen;
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      var ae = document.activeElement;
+      if (!ae || !ae.closest) return;
+      var note = ae.closest('.claim-qual-note:not([hidden])');
+      var btn = note
+        ? document.querySelector('button.claim-qual-mark[aria-controls="' + note.id + '"]')
+        : ae.closest('button.claim-qual-mark[aria-expanded="true"]');
+      if (!btn) return;
+      var nid = btn.getAttribute('aria-controls');
+      var target = note || (nid ? document.getElementById(nid) : null);
+      if (target) target.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      try { btn.focus(); } catch (e) {}
+    });
+  }
+
   function ready() {
-    restore(); armWorksheets(); rateButtons(); armQuotes(); revealMetered(); armResumeLinks(); armSectionTracking();
+    restore(); armWorksheets(); rateButtons(); armQuotes(); armClaimNotes(); revealMetered(); armResumeLinks(); armSectionTracking();
     armChapterWheelScroll(); armFullscreen(); armTocDrawer(); armReturnToReading(); armReadingProgress();
     armProactiveImagePredecode();
     document.querySelectorAll('video[data-recover-backoff]').forEach(recoverable);
