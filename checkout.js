@@ -597,6 +597,33 @@
   setInterval(render, 30000);
   render();
   scheduleReprice();
+
+  // Floating translucent jump-to-payment button: visible strictly when user scrolls BELOW its target band.
+  var floatCta = document.getElementById('checkout-float-cta');
+  var floatHref = floatCta ? (floatCta.getAttribute('href') || '') : '';
+  var offerBand = (floatHref.charAt(0) === '#' ? document.getElementById(floatHref.slice(1)) : null)
+    || document.querySelector('aside.offer-options');
+  if (floatCta && offerBand) {
+    var syncFloatCta = function () {
+      var rect = offerBand.getBoundingClientRect();
+      var belowPayment = rect.bottom < 0;
+      floatCta.hidden = !belowPayment || isStatusBlockingForm();
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(syncFloatCta, {threshold: 0});
+      io.observe(offerBand);
+    }
+    window.addEventListener('scroll', syncFloatCta, {passive: true});
+    window.addEventListener('resize', syncFloatCta, {passive: true});
+    document.addEventListener('dela:pay-status', syncFloatCta);
+    floatCta.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      offerBand.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+    });
+    syncFloatCta();
+  }
+
   window.addEventListener('pageshow', function () {
     if (busy) { busy = false; render(); }
     if (aidBusy) resetAidState(activeOffer());
