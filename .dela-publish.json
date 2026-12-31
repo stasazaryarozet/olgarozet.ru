@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T11:51:55+00:00",
+ "at": "2026-12-31T16:37:10+00:00",
  "domain": [
   ".state/engage/olgarozet/slots.json",
   "config/code_dirs.txt",
@@ -771,6 +771,7 @@
   "scripts/site_views.py",
   "scripts/skoro.py",
   "scripts/spec_data.py",
+  "scripts/spec_frontmatter.py",
   "scripts/staccato_medium.py",
   "scripts/surface_freshness.py",
   "scripts/telegram_channel_reconcile.py",
@@ -782,6 +783,6 @@
   "scripts/typography_numbers.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "10077948b06733aeb70376d31aaee603dc8da0f4",
- "src_oid": "e1bb45e0b5f6383e"
+ "rev": "8cd1193f04e16e179fafb1e92690d47394ec35ef",
+ "src_oid": "7eba94882957c2e0"
 }
