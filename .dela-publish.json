@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T22:13:16+00:00",
+ "at": "2026-12-31T22:27:19+00:00",
  "domain": [
   ".state/engage/olgarozet/slots.json",
   "config/code_dirs.txt",
@@ -319,6 +319,7 @@
   "knowledge/system/specifications/provider.md",
   "knowledge/system/specifications/provider/agy-image-tool.md",
   "knowledge/system/specifications/provider/apple.md",
+  "knowledge/system/specifications/provider/bybit.md",
   "knowledge/system/specifications/provider/cerebras.md",
   "knowledge/system/specifications/provider/cheat-ai.md",
   "knowledge/system/specifications/provider/cloud-ru.md",
@@ -461,6 +462,7 @@
   "knowledge/system/specifications/subsystem-creative-revival.md",
   "knowledge/system/specifications/subsystem-critical-infra-health.md",
   "knowledge/system/specifications/subsystem-cross-surface-complementarity.md",
+  "knowledge/system/specifications/subsystem-custody-wallet.md",
   "knowledge/system/specifications/subsystem-cybernetic-economy.md",
   "knowledge/system/specifications/subsystem-degradation-alerting.md",
   "knowledge/system/specifications/subsystem-deliberative-council.md",
@@ -527,6 +529,7 @@
   "knowledge/system/specifications/subsystem-node-storage.md",
   "knowledge/system/specifications/subsystem-notes.md",
   "knowledge/system/specifications/subsystem-oauth-cover.md",
+  "knowledge/system/specifications/subsystem-observation-watch.md",
   "knowledge/system/specifications/subsystem-observation.md",
   "knowledge/system/specifications/subsystem-odb-closure.md",
   "knowledge/system/specifications/subsystem-oob-medium.md",
@@ -593,6 +596,7 @@
   "knowledge/system/specifications/subsystem-text-gate.md",
   "knowledge/system/specifications/subsystem-text-publish-preflight.md",
   "knowledge/system/specifications/subsystem-traffic-accounting.md",
+  "knowledge/system/specifications/subsystem-transfer-contour.md",
   "knowledge/system/specifications/subsystem-trust-anchors.md",
   "knowledge/system/specifications/subsystem-tsearch.md",
   "knowledge/system/specifications/subsystem-ufs-workload-portability.md",
@@ -616,6 +620,7 @@
   "knowledge/system/specifications/tailscale-control.md",
   "knowledge/system/specifications/text/campaign-instance.md",
   "knowledge/system/specifications/text/campaign-main-ig-post-image.md",
+  "knowledge/system/specifications/text/campaign-maison-na-divane-2027-images.md",
   "knowledge/system/specifications/text/campaign-maison-na-divane-2027.md",
   "knowledge/system/specifications/text/campaign-paris-2026-09-images.md",
   "knowledge/system/specifications/text/campaign-paris-2026-09.md",
@@ -785,6 +790,6 @@
   "scripts/typography_numbers.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "7e91bdbb1c8a7066a0dd344019a48255ce9ce3ed",
- "src_oid": "0ef480cc1c760f92"
+ "rev": "04497bae1ee2cb0739cef6eba35431305c34776a",
+ "src_oid": "0be7c6d18bf44583"
 }
