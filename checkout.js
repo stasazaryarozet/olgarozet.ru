@@ -59,7 +59,7 @@
   var ptimer = null;
   var repriceTimer = null;
   var SAFE_URL = /^https?:\/\//i;
-  var EMAIL_RE = /^[^\s@]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})$/;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var INT_RUB_RE = /^\d+$/;
 
   function safeUrl(u) {
@@ -599,11 +599,17 @@
   scheduleReprice();
 
   // Floating translucent jump-to-payment button: visible strictly when user scrolls BELOW its target band.
-  var floatCta = document.getElementById('checkout-float-cta');
-  var floatHref = floatCta ? (floatCta.getAttribute('href') || '') : '';
-  var offerBand = (floatHref.charAt(0) === '#' ? document.getElementById(floatHref.slice(1)) : null)
-    || document.querySelector('aside.offer-options');
-  if (floatCta && offerBand) {
+  // Mounts immediately if `#checkout-float-cta` is already parsed, or on `DOMContentLoaded` when
+  // the anchor follows `<aside id="register">` after this synchronous `<script>` tag.
+  var floatCtaMounted = false;
+  function mountFloatCta() {
+    if (floatCtaMounted) return;
+    var floatCta = document.getElementById('checkout-float-cta');
+    var floatHref = floatCta ? (floatCta.getAttribute('href') || '') : '';
+    var offerBand = (floatHref.charAt(0) === '#' ? document.getElementById(floatHref.slice(1)) : null)
+      || document.querySelector('aside.offer-options');
+    if (!floatCta || !offerBand) return;
+    floatCtaMounted = true;
     var syncFloatCta = function () {
       var rect = offerBand.getBoundingClientRect();
       var belowPayment = rect.bottom < 0;
@@ -622,6 +628,10 @@
       offerBand.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
     });
     syncFloatCta();
+  }
+  mountFloatCta();
+  if (!floatCtaMounted && document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountFloatCta, {once: true});
   }
 
   window.addEventListener('pageshow', function () {
