@@ -59,7 +59,9 @@
   var ptimer = null;
   var repriceTimer = null;
   var SAFE_URL = /^https?:\/\//i;
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var EMAIL_RE = cfg.email_pattern
+    ? new RegExp(cfg.email_pattern)
+    : /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})$/;
   var INT_RUB_RE = /^\d+$/;
 
   function safeUrl(u) {

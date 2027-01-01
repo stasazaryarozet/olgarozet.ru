@@ -116,7 +116,10 @@
         ? put(readyOut, {every_ms: cfg.every_ms.waiting})
         : readyOut;
     }
-    if (rec && rec.return_result === 'fail' && obs && obs.state === 'pending') return {state: 'failed'};
+    if (rec && rec.return_result === 'fail' && obs && obs.state === 'pending') {
+      var failGraceMs = Number(cfg.fail_grace_ms || 0);
+      if (!(failGraceMs > 0) || rec.shown_at == null || now >= rec.shown_at + failGraceMs) return {state: 'failed'};
+    }
     if (!rec || rec.shown_at == null) return {state: 'composing'};
     if (vd && !vd.error) {
       var v = {state: vd.state, reason: vd.reason};
@@ -169,11 +172,14 @@
     restored: function (s, ev) {
       return shownRec(ev.rec) ? {s: put(s, {rec: ev.rec}), poll: true, plan: true} : {s: s};
     },
-    returned: function (s, ev) {
-      if (!ev.order && !ev.h) return {s: s};
+    returned: function (s, ev, cfg) {
+      var validHash = ev.h && HEX64.test(String(ev.h));
+      var validKey = ev.order ? recoveryKey(ev.order, cfg && (cfg.keys || cfg.key)) : null;
+      if (!validHash && !validKey) return {s: s};
       var failed = ev.result === 'fail';
       // Редирект банка (`result=fail`) — не свидетель расчёта; всегда запрашиваем серверный статус.
-      var rec = {key: ev.order || '', hash: ev.h || '', shown_at: ev.at, until: null,
+      var rec = {key: validKey || ev.order || '', hash: validHash ? String(ev.h).toLowerCase() : '',
+                 shown_at: ev.at, until: null,
                  started_at: failed ? null : ev.at, return_result: ev.result || ''};
       return {s: put(s, {rec: rec, obs: null, left: false}), poll: true, plan: true};
     },
