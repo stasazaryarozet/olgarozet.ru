@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T13:16:54+00:00",
+ "at": "2027-01-01T20:04:03+00:00",
  "domain": [
   ".state/engage/olgarozet/slots.json",
   "config/code_dirs.txt",
@@ -670,6 +670,8 @@
   "knowledge/system/specifications/visual/visual-graphic.md",
   "knowledge/system/specifications/visual/visual-photo.md",
   "knowledge/system/specifications/visual/visual-system.md",
+  "knowledge/system/specifications/web/web-monitor.md",
+  "knowledge/system/specifications/web/web-system.md",
   "knowledge/system/specifications/windowed-retention.md",
   "knowledge/system/specifications/witness-coordinate-invariance.md",
   "knowledge/system/specifications/witness-provenance.md",
@@ -708,6 +710,7 @@
   "scripts/code_graph.py",
   "scripts/config.py",
   "scripts/content_yaml.py",
+  "scripts/credentials.py",
   "scripts/css_audit.py",
   "scripts/css_compile.py",
   "scripts/datetime_parsers.py",
@@ -791,6 +794,6 @@
   "scripts/typography_numbers.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "2789064e3c36bdf68769e8b0c9dac762a05ba5ac",
- "src_oid": "00c023db59179d85"
+ "rev": "43277a24066afc1445cce67ef16758f8fd1829d5",
+ "src_oid": "ee0f1e4935cc553c"
 }
